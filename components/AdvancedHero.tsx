@@ -1,0 +1,532 @@
+"use client"
+
+import Image from "next/image"
+import { useState, useEffect } from "react"
+import { motion, useScroll, useTransform, easeInOut } from "framer-motion"
+import { 
+  ArrowRight, 
+  CheckCircle2, 
+  Rocket, 
+  Stars, 
+  Clock, 
+  Shield, 
+  Gift, 
+  Zap, 
+  Users, 
+  Award, 
+  Play,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  MessageCircle,
+  Sparkles,
+  TrendingUp,
+  Heart,
+  Palette,
+  Code,
+  Search,
+  BarChart3,
+  Monitor,
+  PhoneCall,
+  Phone
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Separator } from "@/components/ui/separator"
+import { Progress } from "@/components/ui/progress"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import Link from "next/link"
+
+// Mock data for website carousel
+const portfolioWebsites = [
+  {
+    id: 1,
+    title: "Enterprise SaaS Platform",
+    category: "Enterprise Software",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    results: "+340% Revenue",
+    tech: ["Next.js", "TypeScript", "PostgreSQL"],
+    description: "Scalable enterprise solution with advanced analytics",
+    metrics: { users: "50K+", uptime: "99.99%", performance: "A+" },
+  },
+  {
+    id: 2,
+    title: "Financial Trading Platform",
+    category: "Fintech",
+    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
+    results: "$2.5M ARR",
+    tech: ["React", "Node.js", "Redis"],
+    description: "Real-time trading platform with AI-powered insights",
+    metrics: { transactions: "1M+", latency: "<50ms", security: "SOC2" },
+  },
+  {
+    id: 3,
+    title: "Healthcare Management System",
+    category: "Healthcare",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
+    results: "500K Patients",
+    tech: ["Vue.js", "Python", "MongoDB"],
+    description: "HIPAA-compliant patient management system",
+    metrics: { facilities: "200+", compliance: "100%", satisfaction: "4.9/5" },
+  },
+  {
+    id: 4,
+    title: "E-commerce Marketplace",
+    category: "E-commerce",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    results: "+280% Sales",
+    tech: ["Shopify Plus", "React", "AWS"],
+    description: "Multi-vendor marketplace with AI recommendations",
+    metrics: { vendors: "10K+", orders: "2M+", conversion: "8.5%" },
+  },
+  {
+    id: 5,
+    title: "Real Estate CRM",
+    category: "PropTech",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop",
+    results: "+450% Leads",
+    tech: ["Angular", "Express", "PostgreSQL"],
+    description: "Comprehensive CRM with virtual tour integration",
+    metrics: { properties: "100K+", agents: "5K+", deals: "$500M+" },
+  }
+]
+
+// Professional testimonials
+const testimonials = [
+  {
+    name: "Alexandra Chen",
+    role: "CTO, TechCorp Enterprise",
+    company: "Fortune 500",
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612c9dc?w=100&h=100&fit=crop&crop=face",
+    text: "Delivered our digital transformation ahead of schedule. ROI exceeded 400% in the first quarter.",
+    rating: 5,
+  },
+  {
+    name: "Michael Rodriguez",
+    role: "VP of Engineering, ScaleUp",
+    company: "Series B Startup", 
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+    text: "Their technical expertise and execution speed are unmatched. Platform handles 10M+ requests daily.",
+    rating: 5,
+  },
+  {
+    name: "Sarah Johnson",
+    role: "Chief Digital Officer",
+    company: "Global Bank",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+    text: "Security-first approach with enterprise-grade scalability. Exactly what we needed.",
+    rating: 5,
+  },
+  {
+    name: "David Kim",
+    role: "Head of Product, InnovateLab", 
+    company: "Y Combinator",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    text: "From MVP to IPO-ready platform in 8 months. Exceptional quality and reliability.",
+    rating: 5,
+  },
+]
+
+const valuePropositions = [
+  {
+    icon: <Shield className="h-5 w-5" />,
+    title: "Enterprise Security",
+    desc: "SOC2, HIPAA, GDPR compliant",
+    highlight: true,
+  },
+  {
+    icon: <Zap className="h-5 w-5" />,
+    title: "99.99% Uptime SLA",
+    desc: "Mission-critical reliability",
+    highlight: true,
+  },
+  {
+    icon: <Users className="h-5 w-5" />,
+    title: "Dedicated Team",
+    desc: "Senior engineers & architects",
+    highlight: true,
+  },
+]
+
+export function AdvancedHero() {
+  const [email, setEmail] = useState("")
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [showDialog, setShowDialog] = useState(false)
+  const [progress] = useState(94)
+
+  const { scrollY } = useScroll()
+  const y1 = useTransform(scrollY, [0, 300], [0, -50])
+  const y2 = useTransform(scrollY, [0, 300], [0, -100])
+  const opacity = useTransform(scrollY, [0, 300], [1, 0.8])
+
+  // Auto-advance carousel every 5 seconds
+  useEffect(() => {
+    if (!isPlaying) return
+
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % portfolioWebsites.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [isPlaying])
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
+      },
+    },
+  }
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: easeInOut },
+    },
+  }
+
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 }
+  }
+
+  return (
+    <TooltipProvider>
+      <section className="relative min-h-screen bg-gradient-to-br from-gray-50 via-zinc-50/30 to-neutral-100/50 dark:from-gray-900 dark:via-gray-800 dark:to-neutral-950/50 overflow-hidden">
+        {/* Animated Background Elements - Updated colors */}
+        <div className="absolute inset-0 opacity-40 dark:opacity-30">
+          <div className="absolute top-20 left-20 w-96 h-96 bg-gradient-to-r from-violet-400/20 to-purple-400/20 dark:from-violet-500/30 dark:to-purple-500/30 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-20 right-20 w-80 h-80 bg-gradient-to-r from-cyan-400/20 to-blue-400/20 dark:from-cyan-500/30 dark:to-blue-500/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-rose-400/20 to-pink-400/20 dark:from-rose-500/30 dark:to-pink-500/30 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        </div>
+
+        {/* Grid Pattern - Enhanced visibility */}
+        <div className="absolute inset-0 opacity-50 dark:opacity-30">
+          <div className="w-full h-full bg-[linear-gradient(90deg,rgba(113,113,122,0.4)_1px,transparent_1px),linear-gradient(rgba(113,113,122,0.4)_1px,transparent_1px)] dark:bg-[linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        </div>
+
+        <div className="container relative mx-auto px-4 py-8 sm:py-12 lg:py-16 xl:py-20">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[85vh] lg:min-h-[80vh]">
+            
+            {/* Left Side - Content */}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.1 }
+                }
+              }}
+              className="space-y-6 lg:space-y-8 order-1 lg:order-1"
+            >
+              {/* Special Offer Alert - Improved colors */}
+              <motion.div variants={fadeIn}>
+                <Alert className="border-amber-400/60 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 dark:border-amber-500/60">
+                  <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <AlertDescription className="text-amber-800 dark:text-amber-200">
+                    🔥 <strong>Limited Time:</strong> Get your website live in 24 hours + Free domain worth $15!
+                  </AlertDescription>
+                </Alert>
+              </motion.div>
+
+              {/* Main Headline */}
+              <motion.div variants={fadeIn} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  <Badge className="bg-primary text-primary-foreground border-0 px-2 sm:px-3 py-1 text-xs sm:text-sm shadow-lg">
+                    <Stars className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
+                    Enterprise Partner
+                  </Badge>
+                  <Badge variant="outline" className="border-accent/30 text-accent bg-accent/5 text-xs sm:text-sm px-2 sm:px-3">
+                    500+ Successful Projects
+                  </Badge>
+                </div>
+                
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] text-foreground text-center lg:text-left">
+                  Build
+                  <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">
+                    {" "}
+                    Enterprise-Grade{" "}
+                  </span>
+                  Digital Solutions
+                </h1>
+                
+                <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl text-center lg:text-left font-light">
+                  From scalable web applications to AI-powered platforms — we deliver mission-critical solutions that
+                  drive measurable business growth.
+                </p>
+              </motion.div>
+
+              {/* Two Main CTAs - Improved colors */}
+              <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                <Button size="lg" className="h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all text-sm sm:text-base">
+                  Start Project
+                  <Link href={"start-project"}></Link>
+                  <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                </Button>
+                
+                <Dialog open={showDialog} onOpenChange={setShowDialog}>
+                  <DialogTrigger asChild>
+                    <Button size="lg" variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 border-2 border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-500 font-semibold text-sm sm:text-base transition-all">
+                      Contact Us Now
+                      <Phone className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700">
+                    <DialogHeader>
+                      <DialogTitle className="text-zinc-800 dark:text-zinc-100">Contact Our Team</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <p className="text-zinc-600 dark:text-zinc-300">Let's discuss your project and create something amazing together!</p>
+                      <div className="space-y-3">
+                        <Input placeholder="Your name" className="bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-600 text-zinc-800 dark:text-zinc-200" />
+                        <Input placeholder="Business email" className="bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-600 text-zinc-800 dark:text-zinc-200" />
+                        <Input placeholder="Phone number" className="bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-600 text-zinc-800 dark:text-zinc-200" />
+                        <Button className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700">
+                          Send Message
+                        </Button>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </motion.div>
+
+              {/* Trust Indicators - Improved colors */}
+              <motion.div variants={fadeIn}>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 text-sm">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-6 w-6 text-emerald-500" />
+                    <span className="font-bold text-zinc-700 dark:text-zinc-300 text-lg">Free Domain</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-6 w-6 text-emerald-500" />
+                    <span className="font-bold text-zinc-700 dark:text-zinc-300 text-lg">Free Design Mockup</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-6 w-6 text-emerald-500" />
+                    <span className="font-bold text-zinc-700 dark:text-zinc-300 text-lg">100% Satisfaction</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Stats Row - Improved colors */}
+              <motion.div variants={fadeIn}>
+                <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 sm:pt-8 border-t border-zinc-200 dark:border-zinc-700">
+                  <div className="text-center">
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-1">
+                      500+
+                      <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-emerald-500" />
+                    </div>
+                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Websites Launched</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-1">
+                      24hr
+                      <Clock className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-cyan-500" />
+                    </div>
+                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Average Delivery</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-zinc-800 dark:text-zinc-100 flex items-center justify-center gap-1">
+                      4.9★
+                      <Heart className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-rose-500" />
+                    </div>
+                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Client Rating</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Social Proof - Improved colors */}
+              <motion.div variants={fadeIn} className="flex items-center gap-4">
+                <div className="flex -space-x-2">
+                  {testimonials.map((testimonial, index) => (
+                    <Tooltip key={index}>
+                      <TooltipTrigger asChild>
+                        <Avatar className="w-10 h-10 border-2 border-white dark:border-zinc-700 hover:scale-110 transition-transform cursor-pointer shadow-md">
+                          <AvatarImage src={testimonial.image} alt={testimonial.name} />
+                          <AvatarFallback className="bg-gradient-to-r from-violet-500 to-purple-500 text-white text-xs">
+                            {testimonial.name.split(' ').map(n => n[0]).join('')}
+                          </AvatarFallback>
+                        </Avatar>
+                      </TooltipTrigger>
+                      <TooltipContent className="bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700">
+                        <div className="max-w-xs">
+                          <p className="font-medium text-zinc-800 dark:text-zinc-200">{testimonial.name}</p>
+                          <p className="text-sm text-zinc-600 dark:text-zinc-400">{testimonial.role}</p>
+                          <p className="text-sm italic mt-1 text-zinc-700 dark:text-zinc-300">"{testimonial.text}"</p>
+                        </div>
+                      </TooltipContent>
+                    </Tooltip>
+                  ))}
+                </div>
+                <div className="text-sm">
+                  <div className="font-medium text-zinc-700 dark:text-zinc-300">Join 500+ happy clients</div>
+                  <div className="text-zinc-600 dark:text-zinc-400">⭐⭐⭐⭐⭐ (4.9/5 rating)</div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Right Side - Interactive Portfolio Carousel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="relative order-2 lg:order-2"
+            >
+              <Card className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-zinc-200/60 dark:border-zinc-700/60 shadow-2xl">
+                <CardContent className="p-6">
+                  {/* Carousel Header */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div>
+                      <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-100">Recent Work</h3>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">Live websites we've built</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setIsPlaying(!isPlaying)}
+                        className="text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                      >
+                        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                      </Button>
+                      <Badge className="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700">
+                        Auto-updating
+                      </Badge>
+                    </div>
+                  </div>
+
+                  {/* Main Carousel Display */}
+                  <div className="relative aspect-video rounded-lg overflow-hidden mb-4 bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-700 dark:to-zinc-800 shadow-inner">
+                    <Image
+                      src={portfolioWebsites[currentSlide].image}
+                      alt={portfolioWebsites[currentSlide].title}
+                      fill
+                      className="object-cover transition-all duration-500"
+                    />
+                    
+                    {/* Overlay with project info */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="text-white font-semibold text-lg drop-shadow-md">
+                              {portfolioWebsites[currentSlide].title}
+                            </h4>
+                            <p className="text-zinc-200 text-sm">
+                              {portfolioWebsites[currentSlide].category}
+                            </p>
+                          </div>
+                          <Badge className="bg-gradient-to-r from-emerald-500 to-green-500 text-white font-bold shadow-lg">
+                            {portfolioWebsites[currentSlide].results}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Navigation Arrows */}
+                    <div className="absolute inset-y-0 left-2 flex items-center">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setCurrentSlide((prev) => (prev - 1 + portfolioWebsites.length) % portfolioWebsites.length)}
+                        className="text-white hover:bg-black/30 rounded-full p-2 shadow-lg backdrop-blur-sm"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <div className="absolute inset-y-0 right-2 flex items-center">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setCurrentSlide((prev) => (prev + 1) % portfolioWebsites.length)}
+                        className="text-white hover:bg-black/30 rounded-full p-2 shadow-lg backdrop-blur-sm"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {portfolioWebsites[currentSlide].tech.map((tech, index) => (
+                      <Badge key={index} variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-800/50">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  {/* Thumbnail Navigation */}
+                  <div className="flex gap-2 mb-4 justify-center">
+                    {portfolioWebsites.map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setCurrentSlide(index)}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          index === currentSlide 
+                            ? 'bg-violet-500 w-8 shadow-md' 
+                            : 'bg-zinc-300 dark:bg-zinc-600 w-2 hover:bg-zinc-400 dark:hover:bg-zinc-500'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Progress Indicator */}
+                  <div className="space-y-3">
+                    <div className="flex justify-between text-sm text-zinc-700 dark:text-zinc-300">
+                      <span>Project Completion</span>
+                      <span className="font-medium">{progress}%</span>
+                    </div>
+                    <Progress value={progress} className="h-2 bg-zinc-200 dark:bg-zinc-700" />
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                      Average delivery time: 24-48 hours
+                    </p>
+                  </div>
+
+                  <Separator className="my-4 bg-zinc-200 dark:bg-zinc-700" />
+
+                  {/* Quick Actions */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                      <Palette className="mr-2 h-4 w-4" />
+                      View Portfolio
+                    </Button>
+                    <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                      <Code className="mr-2 h-4 w-4" />
+                      Live Demo
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Floating Success Metrics - Improved colors */}
+              <div className="absolute -top-4 -right-4 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-lg p-3 shadow-xl animate-bounce">
+                <div className="text-sm font-bold">Live Now!</div>
+                <div className="text-xs opacity-90">24 websites launched today</div>
+              </div>
+
+              <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-cyan-500 to-violet-500 text-white rounded-lg p-3 shadow-xl">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                  <span className="text-sm font-medium">Next slot: 2 hours</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </TooltipProvider>
+  )
+}
