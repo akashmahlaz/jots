@@ -582,7 +582,7 @@ export default function StartProjectPage() {
                     </Button>
                     <Button 
                       variant="outline" 
-                      onClick={() => window.location.href = '/#contact'}
+                      onClick={() => window.location.href = '/contact'}
                       className="px-8"
                     >
                       Contact Us Directly

@@ -271,16 +271,17 @@ export function AdvancedHero() {
 
               {/* Two Main CTAs - Improved colors */}
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                <Button size="lg" className="h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all text-sm sm:text-base">
+                <Link href={"start-project"}><Button size="lg" className="h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all text-sm sm:text-base">
                   Start Project
-                  <Link href={"start-project"}></Link>
+                 
                   <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                 </Button>
-                
+                </Link>
                 <Dialog open={showDialog} onOpenChange={setShowDialog}>
                   <DialogTrigger asChild>
                     <Button size="lg" variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 border-2 border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-500 font-semibold text-sm sm:text-base transition-all">
                       Contact Us Now
+                     
                       <Phone className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                     </Button>
                   </DialogTrigger>
@@ -297,6 +298,7 @@ export function AdvancedHero() {
                         <Button className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700">
                           Send Message
                         </Button>
+                        <Link   href={"tel:7814902022"}><Button className="bg-gray-300">or Direct Call Now</Button></Link>
                       </div>
                     </div>
                   </DialogContent>
@@ -499,14 +501,18 @@ export function AdvancedHero() {
 
                   {/* Quick Actions */}
                   <div className="grid grid-cols-2 gap-3">
-                    <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <Link href={"https://github.com/akashmahlax"}>
+                    <Button variant="outline" className="bg-gray-600 hover:bg-gray-700 dark:bg-gray-200 dark:hover:bg-gray-300">
                       <Palette className="mr-2 h-4 w-4" />
                       View Portfolio
                     </Button>
-                    <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    </Link>
+                    <Link href={"https://sailorsplatform.com"}>
+                    <Button className="bg-gray-600 hover:bg-gray-700 dark:bg-gray-200 dark:hover:bg-gray-300 ">
                       <Code className="mr-2 h-4 w-4" />
                       Live Demo
                     </Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
