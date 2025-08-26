@@ -53,7 +53,7 @@ const services = [
     priceRange: "$800 - $1,500",
     timeline: "2-4 weeks",
     features: ["iOS & Android", "Cross-Platform", "Backend API", "App Store Ready"],
-    gradient: "from-violet-500 to-purple-500"
+    gradient: "from-red-500 to-purple-500"
   },
   {
     id: "seo",
@@ -170,44 +170,44 @@ export default function StartProjectPage() {
         <div className="w-full h-full bg-[linear-gradient(90deg,rgba(113,113,122,0.2)_1px,transparent_1px),linear-gradient(rgba(113,113,122,0.2)_1px,transparent_1px)] dark:bg-[linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
       </div>
 
-      <div className="container relative mx-auto px-4 py-16">
+      <div className="container relative mx-auto px-4 py-12 sm:py-16">
         <div className="max-w-4xl mx-auto">
           
           {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <Badge className="bg-gradient-to-r from-violet-600 to-purple-600 text-white border-0 px-4 py-1 text-sm mb-4">
+            <Badge className="bg-gradient-to-r from-red-600 to-purple-600 text-white border-0 px-4 py-1 text-sm mb-4">
               Let's Build Something Amazing
             </Badge>
-            <h1 className="text-4xl lg:text-6xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 dark:text-zinc-100 mb-4 sm:mb-6">
               Start Your Project
-              <span className="block text-2xl sm:text-3xl lg:text-4xl text-zinc-600 dark:text-zinc-400 font-light mt-2">
+              <span className="block text-2xl sm:text-3xl font-light mt-2 text-zinc-600 dark:text-zinc-400">
                 Transform Your Vision Into Reality
               </span>
             </h1>
-            <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
               Tell us about your project and we'll provide you with a custom quote, timeline, and roadmap to success.
             </p>
           </motion.div>
 
           {/* Progress Indicator */}
-          <div className="flex items-center justify-center mb-12">
-            <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center mb-8 sm:mb-12">
+            <div className="flex items-center gap-2 sm:gap-4">
               {[1, 2, 3, 4].map((number) => (
                 <div key={number} className="flex items-center">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all ${
+                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold transition-all ${
                     step >= number 
-                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white' 
+                      ? 'bg-gradient-to-r from-red-600 to-purple-600 text-white' 
                       : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400'
                   }`}>
-                    {step > number ? <CheckCircle2 className="h-5 w-5" /> : number}
+                    {step > number ? <CheckCircle2 className="h-4 sm:h-5 w-4 sm:w-5" /> : number}
                   </div>
                   {number < 4 && (
-                    <div className={`w-16 h-0.5 mx-2 transition-all ${
-                      step > number ? 'bg-gradient-to-r from-violet-600 to-purple-600' : 'bg-zinc-200 dark:bg-zinc-700'
+                    <div className={`w-8 sm:w-16 h-0.5 mx-1 sm:mx-2 transition-all ${
+                      step > number ? 'bg-gradient-to-r from-red-600 to-purple-600' : 'bg-zinc-200 dark:bg-zinc-700'
                     }`} />
                   )}
                 </div>
@@ -224,34 +224,34 @@ export default function StartProjectPage() {
             >
               <Card className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-zinc-200/60 dark:border-zinc-700/60 shadow-2xl">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-zinc-900 dark:text-zinc-100">
+                  <CardTitle className="text-xl sm:text-2xl text-zinc-900 dark:text-zinc-100">
                     What services do you need?
                   </CardTitle>
-                  <p className="text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
                     Select all the services that apply to your project. You can choose multiple options.
                   </p>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className="p-4 sm:p-6 space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     {services.map((service) => (
                       <div
                         key={service.id}
                         onClick={() => handleServiceToggle(service.id)}
-                        className={`p-6 rounded-lg border-2 cursor-pointer transition-all hover:shadow-lg ${
+                        className={`p-4 rounded-lg border-2 cursor-pointer transition-all hover:shadow-lg ${
                           formData.services.includes(service.id)
-                            ? `border-violet-500 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 shadow-md`
+                            ? `border-red-500 bg-gradient-to-br from-red-50 to-purple-50 dark:from-red-900/20 dark:to-purple-900/20 shadow-md`
                             : 'border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600'
                         }`}
                       >
                         <div className="flex items-start gap-4">
-                          <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${service.gradient} flex items-center justify-center text-white flex-shrink-0`}>
+                          <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-r ${service.gradient} flex items-center justify-center text-white flex-shrink-0`}>
                             {service.icon}
                           </div>
                           <div className="flex-1">
-                            <h3 className="font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+                            <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100 mb-1">
                               {service.title}
                             </h3>
-                            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
+                            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-2">
                               {service.priceRange} • {service.timeline}
                             </p>
                             <div className="flex flex-wrap gap-1">
@@ -264,7 +264,7 @@ export default function StartProjectPage() {
                           </div>
                           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                             formData.services.includes(service.id)
-                              ? 'border-violet-500 bg-violet-500'
+                              ? 'border-red-500 bg-red-500'
                               : 'border-zinc-300 dark:border-zinc-600'
                           }`}>
                             {formData.services.includes(service.id) && (
@@ -276,11 +276,11 @@ export default function StartProjectPage() {
                     ))}
                   </div>
 
-                  <div className="flex justify-end pt-6">
+                  <div className="flex justify-end pt-4 sm:pt-6">
                     <Button 
                       onClick={() => setStep(2)}
                       disabled={formData.services.length === 0}
-                      className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-8"
+                      className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700 text-white font-semibold px-8"
                     >
                       Continue
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -300,15 +300,15 @@ export default function StartProjectPage() {
             >
               <Card className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-zinc-200/60 dark:border-zinc-700/60 shadow-2xl">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-zinc-900 dark:text-zinc-100">
+                  <CardTitle className="text-xl sm:text-2xl text-zinc-900 dark:text-zinc-100">
                     Tell us about your project
                   </CardTitle>
-                  <p className="text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
                     Provide some basic details to help us understand your needs better.
                   </p>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                <CardContent className="p-4 sm:p-6 space-y-4">
+                  <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <Label htmlFor="projectType">Project Type *</Label>
                       <Select value={formData.projectType} onValueChange={(value) => setFormData(prev => ({ ...prev, projectType: value }))}>
@@ -404,14 +404,14 @@ export default function StartProjectPage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-between pt-6">
-                    <Button variant="outline" onClick={() => setStep(1)}>
+                  <div className="flex flex-col sm:flex-row justify-between gap-4 pt-4 sm:pt-6">
+                    <Button variant="outline" onClick={() => setStep(1)} className="w-full sm:w-auto">
                       Back
                     </Button>
                     <Button 
                       onClick={() => setStep(3)}
                       disabled={!formData.projectType || !formData.budget || !formData.timeline || !formData.description}
-                      className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-8"
+                      className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700 text-white font-semibold px-8"
                     >
                       Continue
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -431,16 +431,16 @@ export default function StartProjectPage() {
             >
               <Card className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-zinc-200/60 dark:border-zinc-700/60 shadow-2xl">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-zinc-900 dark:text-zinc-100">
+                  <CardTitle className="text-xl sm:text-2xl text-zinc-900 dark:text-zinc-100">
                     Contact Information
                   </CardTitle>
-                  <p className="text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
                     We'll use this information to get in touch with you about your project.
                   </p>
                 </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
+                <CardContent className="p-4 sm:p-6">
+                  <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                    <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                       <div>
                         <Label htmlFor="name">Full Name *</Label>
                         <Input 
@@ -465,7 +465,7 @@ export default function StartProjectPage() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                       <div>
                         <Label htmlFor="phone">Phone Number</Label>
                         <Input 
@@ -504,21 +504,21 @@ export default function StartProjectPage() {
                       </Select>
                     </div>
 
-                    <Alert className="border-violet-200 dark:border-violet-800 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20">
-                      <Zap className="h-4 w-4 text-violet-600" />
-                      <AlertDescription className="text-violet-800 dark:text-violet-200">
+                    <Alert className="border-red-200 dark:border-red-800 bg-gradient-to-r from-red-50 to-purple-50 dark:from-red-900/20 dark:to-purple-900/20">
+                      <Zap className="h-4 w-4 text-red-600" />
+                      <AlertDescription className="text-red-800 dark:text-red-200">
                         <strong>Next Steps:</strong> We'll review your project details and get back to you within 24 hours with a custom quote and project timeline.
                       </AlertDescription>
                     </Alert>
 
-                    <div className="flex justify-between pt-6">
-                      <Button variant="outline" onClick={() => setStep(2)}>
+                    <div className="flex flex-col sm:flex-row justify-between gap-4 pt-4 sm:pt-6">
+                      <Button variant="outline" onClick={() => setStep(2)} className="w-full sm:w-auto">
                         Back
                       </Button>
                       <Button 
                         type="submit"
                         disabled={isSubmitting || !formData.name || !formData.email}
-                        className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-8"
+                        className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700 text-white font-semibold px-8"
                       >
                         {isSubmitting ? (
                           <>
@@ -546,30 +546,30 @@ export default function StartProjectPage() {
               animate={{ opacity: 1, scale: 1 }}
             >
               <Card className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-zinc-200/60 dark:border-zinc-700/60 shadow-2xl text-center">
-                <CardContent className="p-12">
-                  <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="h-10 w-10 text-white" />
+                <CardContent className="p-6 sm:p-12">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                    <CheckCircle2 className="h-8 w-8 sm:h-10 sm:w-10 text-white" />
                   </div>
-                  <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">
                     Project Submitted Successfully!
                   </h2>
-                  <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl mx-auto">
+                  <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 mb-6 sm:mb-8 max-w-2xl mx-auto">
                     Thank you for choosing us! We've received your project details and will get back to you within 24 hours with a custom quote and project timeline.
                   </p>
                   
-                  <div className="grid md:grid-cols-3 gap-6 mb-8">
-                    <div className="p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
-                      <Clock className="h-8 w-8 text-blue-600 mx-auto mb-3" />
+                  <div className="grid md:grid-cols-3 gap-4 mb-6 sm:mb-8">
+                    <div className="p-4 sm:p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                      <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 mx-auto mb-3" />
                       <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">Quick Response</h3>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400">We'll contact you within 24 hours</p>
                     </div>
-                    <div className="p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
-                      <FileText className="h-8 w-8 text-emerald-600 mx-auto mb-3" />
+                    <div className="p-4 sm:p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                      <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-600 mx-auto mb-3" />
                       <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">Custom Quote</h3>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400">Tailored pricing for your needs</p>
                     </div>
-                    <div className="p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
-                      <Target className="h-8 w-8 text-violet-600 mx-auto mb-3" />
+                    <div className="p-4 sm:p-6 rounded-lg bg-zinc-50 dark:bg-zinc-800">
+                      <Target className="h-6 w-6 sm:h-8 sm:w-8 text-red-600 mx-auto mb-3" />
                       <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">Project Roadmap</h3>
                       <p className="text-sm text-zinc-600 dark:text-zinc-400">Clear timeline and milestones</p>
                     </div>
@@ -580,7 +580,7 @@ export default function StartProjectPage() {
                     <Link href={"/"}>
                     <Button 
                      
-                      className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-8"
+                      className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700 text-white font-semibold px-8"
                     >
                       Back to Homepage
                     </Button>
@@ -589,7 +589,7 @@ export default function StartProjectPage() {
                       <Button 
                       variant="outline" 
                      
-                      className="px-8"
+                      className="w-full sm:w-auto px-8"
                     >
                       Contact Us Directly
                     </Button>
