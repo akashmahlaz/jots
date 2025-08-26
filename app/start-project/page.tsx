@@ -21,7 +21,8 @@ import {
   Upload,
   FileText,
   Target,
-  Zap
+  Zap,
+  
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -33,6 +34,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import Link from "next/link"
 
 const services = [
   {
@@ -574,20 +576,27 @@ export default function StartProjectPage() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    
+                    <Link href={"/"}>
                     <Button 
-                      onClick={() => window.location.href = '/'}
+                     
                       className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-8"
                     >
                       Back to Homepage
                     </Button>
-                    <Button 
+                    </Link>
+                    <Link href={"tel:+64 21121764"}>
+                      <Button 
                       variant="outline" 
-                      onClick={() => window.location.href = '/contact'}
+                     
                       className="px-8"
                     >
                       Contact Us Directly
                     </Button>
+                     </Link>
+                   
                   </div>
+                 
                 </CardContent>
               </Card>
             </motion.div>

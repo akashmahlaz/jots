@@ -42,6 +42,7 @@ import { Progress } from "@/components/ui/progress"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import Link from "next/link"
+import { Textarea } from "./ui/textarea"
 
 // Mock data for website carousel
 const portfolioWebsites = [
@@ -155,7 +156,12 @@ const valuePropositions = [
 ]
 
 export function AdvancedHero() {
+  const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
+  const [message, setMessage] = useState("")
+  const [sending, setSending] = useState(false)
+  const [feedback, setFeedback] = useState<string|null>(null)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
   const [showDialog, setShowDialog] = useState(false)
@@ -305,19 +311,76 @@ export function AdvancedHero() {
                     </DialogHeader>
                     <div className="space-y-4">
                       <p className="text-muted-foreground">Let's discuss your project and create something amazing together!</p>
-                      <div className="space-y-3">
-                        <Input placeholder="Your name" />
-                        <Input placeholder="Business email" />
-                        <Input placeholder="Phone number" />
-                        <Button className="w-full bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white">
-                          Send Message
+                      <form
+                        className="space-y-3"
+                        onSubmit={async (e) => {
+                          e.preventDefault();
+                          setSending(true);
+                          setFeedback(null);
+                          try {
+                            const res = await fetch("/api/contact", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ name, email, phone , message})
+                            });
+                            const data = await res.json();
+                            if (res.ok) {
+                              setFeedback("Message sent successfully!");
+                              setName(""); setEmail(""); setPhone(""); setMessage("");
+                            } else {
+                              setFeedback(data.error || "Failed to send message.");
+                            }
+                          } catch (err) {
+                            setFeedback("Failed to send message.");
+                          } finally {
+                            setSending(false);
+                          }
+                        }}
+                      >
+                        <Input
+                          placeholder="Your name"
+                          value={name}
+                          onChange={e => setName(e.target.value)}
+                          required
+                          disabled={sending}
+                        />
+                        <Input
+                          placeholder="Business email"
+                          type="email"
+                          value={email}
+                          onChange={e => setEmail(e.target.value)}
+                          required
+                          disabled={sending}
+                        />
+                        <Input
+                          placeholder="Phone number"
+                          value={phone}
+                          onChange={e => setPhone(e.target.value)}
+                          required
+                          disabled={sending}
+                        />
+                        <Textarea placeholder="Describe your project"
+                          value={message}
+                          onChange={e => setMessage(e.target.value)}
+                          required
+                          disabled={sending}
+                        />
+                        <Button
+                          className="w-full bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white"
+                          type="submit"
+                          disabled={sending}
+                        >
+                          {sending ? "Sending..." : "Send Message"}
                         </Button>
-                        <Link href={"tel:7814902022"}>
-                          <Button variant="ghost" className="w-full dark:bg-gray-300 dark:text-slate-900 border-gray-500 border dark:hover:bg-gray-400">
-                            Or Direct Call Now
-                          </Button>
-                        </Link>
-                      </div>
+                        {feedback && (
+                          <div className={`text-center text-sm mt-2 ${feedback.includes("success") ? "text-green-600" : "text-red-600"}`}>{feedback}</div>
+                        )}
+                      </form>
+                      <Link href={"tel:7814902022"}>
+                        <Button variant="ghost" className="w-full dark:bg-gray-300 dark:text-slate-900 border-gray-500 border dark:hover:bg-gray-400">
+                          Or Direct Call Now
+                        </Button>
+                      </Link>
                     </div>
                   </DialogContent>
                 </Dialog>
