@@ -10,17 +10,18 @@ import { ContactSection } from "@/components/sections/Contact";
 
 import { PremiumHero } from "@/components/premium-hero";
 import Services from "@/components/sections/Services";
-import { FeaturedProducts } from "@/components/sections/projects";
+
 import { TeamSection } from "@/components/sections/team";
 import { FAQSection } from "@/components/sections/FAQ";
 import Footer from "@/components/Footer";
+import { FeaturedProjects } from "@/components/sections/projects";
 
 export default function Home() {
   return (
     <main>
       <AdvancedHero />
       <Services/>
-      <FeaturedProducts />
+      <FeaturedProjects/>
       <TeamSection/>
       <FAQSection/>
       <Footer/>
