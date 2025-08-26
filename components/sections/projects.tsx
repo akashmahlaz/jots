@@ -18,7 +18,7 @@ const featuredProjects = [
     results: "+340% Revenue",
     tech: ["Next.js", "TypeScript", "PostgreSQL"],
     description: "Scalable enterprise solution with advanced analytics",
-    link: "/portfolio/enterprise-saas",
+    link: "https://github.com/akashmahlax",
   },
   {
     id: 2,
@@ -28,7 +28,7 @@ const featuredProjects = [
     results: "$2.5M ARR",
     tech: ["React", "Node.js", "Redis"],
     description: "Real-time trading platform with AI-powered insights",
-    link: "/portfolio/financial-trading",
+    link: "https://github.com/akashmahlax ",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const featuredProjects = [
     results: "500K Patients",
     tech: ["Vue.js", "Python", "MongoDB"],
     description: "HIPAA-compliant patient management system",
-    link: "/portfolio/healthcare-management",
+    link: "https://github.com/akashmahlax",
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ const featuredProjects = [
     results: "+280% Sales",
     tech: ["Shopify Plus", "React", "AWS"],
     description: "Multi-vendor marketplace with AI recommendations",
-    link: "/portfolio/ecommerce-marketplace",
+    link: "https://github.com/akashmahlax",
   },
 ]
 
