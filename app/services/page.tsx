@@ -7,22 +7,31 @@ import { useState, useEffect } from 'react';
 // darkMode: 'class' to your tailwind.config.js file.
 
 // --- Helper function to render simple markdown ---
-const SimpleMarkdown = ({ text }) => {
+interface SimpleMarkdownProps {
+    text: string;
+}
+const SimpleMarkdown = ({ text }: SimpleMarkdownProps) => {
     // This is a very basic parser for demonstration.
     // For a real app, consider a library like 'react-markdown'.
     const html = text
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
-        .replace(/\n\s?\*\s/g, '</li><li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-1 text-indigo-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>') // List items
+        .replace(/\n\s?\*\s/g, '</li><li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-1 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>') // List items
         .replace(/<\/li>/, '') // Remove first closing tag
         .replace(/<li/g, '<ul class="space-y-2 mt-2"><li') + '</li></ul>'; // Wrap in ul
 
-    return <div className="prose prose-indigo dark:prose-invert" dangerouslySetInnerHTML={{ __html: html.replace(/<\/ul><\/li>/g, '</li></ul>') }} />;
+    return <div className="prose prose-amber dark:prose-invert" dangerouslySetInnerHTML={{ __html: html.replace(/<\/ul><\/li>/g, '</li></ul>') }} />;
 };
 
 
-const ServiceCard = ({ icon, title, description, children }) => (
-    <div className="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-2xl dark:hover:shadow-indigo-900/20 transition-shadow duration-300 transform hover:-translate-y-2 border border-slate-100 dark:border-slate-700 h-full flex flex-col">
-        <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 mb-6">
+interface ServiceCardProps {
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+    children: React.ReactNode;
+}
+const ServiceCard = ({ icon, title, description, children }: ServiceCardProps) => (
+    <div className="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-2xl dark:hover:shadow-amber-900/20 transition-shadow duration-300 transform hover:-translate-y-2 border border-slate-100 dark:border-slate-700 h-full flex flex-col">
+        <div className="flex items-center justify-center h-16 w-16 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 mb-6">
             {icon}
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{title}</h3>
@@ -30,15 +39,20 @@ const ServiceCard = ({ icon, title, description, children }) => (
         <ul className="space-y-2 text-slate-600 dark:text-slate-400">
             {children}
         </ul>
-        <a href="#" className="inline-block mt-6 font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors">
+        <a href="#" className="inline-block mt-6 font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors">
             Learn More &rarr;
         </a>
     </div>
 );
 
-const BenefitCard = ({ icon, title, description }) => (
+interface BenefitCardProps {
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+}
+const BenefitCard = ({ icon, title, description }: BenefitCardProps) => (
     <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 border dark:border-slate-700">
-        <div className="text-indigo-500 dark:text-indigo-400 mb-4">{icon}</div>
+        <div className="text-amber-500 dark:text-amber-400 mb-4">{icon}</div>
         <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">{title}</h3>
         <p className="text-slate-600 dark:text-slate-400">{description}</p>
     </div>
@@ -220,17 +234,17 @@ export default function ServicesPage() {
             {/* Main Content */}
             <main>
                 {/* Hero Section */}
-                <section className="relative py-20 md:py-32 bg-white dark:bg-slate-900 overflow-hidden">
+                <section className="relative py-20 md:py-32 bg-background overflow-hidden">
                     <div className="absolute top-0 left-0 right-0 bottom-0 z-0">
                         <div className="absolute top-[-20%] left-[-10%] w-[120%] h-[120%] bg-[radial-gradient(circle_at_top_left,_rgba(79,70,229,0.1),_transparent_40%)]"></div>
                         <div className="absolute bottom-[-20%] right-[-10%] w-full h-full bg-[radial-gradient(circle_at_bottom_right,_rgba(139,92,246,0.1),_transparent_40%)]"></div>
                     </div>
                     <div className="container mx-auto px-6 text-center relative z-10">
-                        <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white leading-tight">Digital Solutions to <span className="text-indigo-600 dark:text-indigo-400">Elevate Your Brand</span></h1>
+                        <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white leading-tight">Digital Solutions to <span className="text-red-500 to-amber-500 dark:text-amber-400">Elevate Your Brand</span></h1>
                         <p className="mt-6 text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
                             We craft stunning websites, build powerful applications, and execute data-driven marketing strategies to help your business thrive in the digital landscape.
                         </p>
-                        <a href="#contact" className="mt-8 inline-block bg-indigo-600 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-indigo-700 transition-transform transform hover:scale-105">
+                        <a href="#contact" className="mt-8 inline-block bg-gradient-to-tl from-red-500 to-amber-500 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-amber-700 transition-transform transform hover:scale-105">
                             Get a Free Consultation
                         </a>
                     </div>
@@ -275,13 +289,13 @@ export default function ServicesPage() {
                                     value={projectDescription}
                                     onChange={(e) => setProjectDescription(e.target.value)}
                                     placeholder="e.g., 'An app for local dog walkers to connect with pet owners...'"
-                                    className="w-full h-32 p-4 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                                    className="w-full h-32 p-4 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-shadow text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     disabled={isLoading}
                                 ></textarea>
                                 <button
                                     onClick={handleGenerateBrief}
                                     disabled={isLoading}
-                                    className="mt-4 w-full flex items-center justify-center bg-indigo-600 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-indigo-700 transition-all transform hover:scale-105 disabled:bg-indigo-400 disabled:cursor-not-allowed"
+                                    className="mt-4 w-full flex items-center justify-center bg-amber-600 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-amber-700 transition-all transform hover:scale-105 disabled:bg-amber-400 disabled:cursor-not-allowed"
                                 >
                                     {isLoading ? (
                                         <>
@@ -304,7 +318,7 @@ export default function ServicesPage() {
                             {generatedBrief && (
                                 <div className="mt-10 bg-slate-100 dark:bg-slate-800 p-8 rounded-xl border border-slate-200 dark:border-slate-700">
                                      <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
-                                        <Bot className="w-7 h-7 text-indigo-600 dark:text-indigo-400 mr-3" />
+                                        <Bot className="w-7 h-7 text-amber-600 dark:text-amber-400 mr-3" />
                                         Your AI-Generated Project Brief
                                     </h3>
                                     <div className="text-slate-700 dark:text-slate-300 space-y-4">
@@ -331,49 +345,18 @@ export default function ServicesPage() {
                 </section>
 
                 {/* CTA Section */}
-                <section id="contact" className="bg-indigo-600">
+                <section id="contact" className="bg-gradient-to-br from bg-red-600 to-amber-600">
                     <div className="container mx-auto px-6 py-20 text-center">
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Ready to Start Your Project?</h2>
-                        <p className="mt-4 text-lg text-indigo-200 dark:text-indigo-300 max-w-2xl mx-auto">Let's talk about how we can help you achieve your goals. Our team is ready to provide a free, no-obligation consultation.</p>
-                        <a href="#" className="mt-8 inline-block bg-white text-indigo-600 font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-slate-100 transition-transform transform hover:scale-105">
+                        <p className="mt-4 text-lg text-amber-200 dark:text-amber-300 max-w-2xl mx-auto">Let's talk about how we can help you achieve your goals. Our team is ready to provide a free, no-obligation consultation.</p>
+                        <a href="#" className="mt-8 inline-block bg-white text-amber-600 font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-slate-100 transition-transform transform hover:scale-105">
                             Schedule a Call
                         </a>
                     </div>
                 </section>
             </main>
 
-            {/* Footer */}
-            <footer className="bg-slate-800 dark:bg-black/50 text-slate-300">
-                <div className="container mx-auto px-6 py-12">
-                    <div className="grid md:grid-cols-4 gap-8">
-                        <div>
-                            <h3 className="text-xl font-bold text-white mb-4">ProWeb Solutions</h3>
-                            <p className="text-slate-400">Your partner in crafting exceptional digital experiences.</p>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold text-white mb-4">Services</h4>
-                            <ul className="space-y-2">
-                                {services.map(s => <li key={s.title}><a href="#services" className="hover:text-white transition-colors">{s.title}</a></li>)}
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold text-white mb-4">Company</h4>
-                            <ul className="space-y-2">
-                                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
-                                <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-                                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold text-white mb-4">Connect</h4>
-                            {/* Add social media links here */}
-                        </div>
-                    </div>
-                    <div className="mt-12 border-t border-slate-700 dark:border-slate-600 pt-8 text-center text-slate-400 text-sm">
-                        <p>&copy; {new Date().getFullYear()} ProWeb Solutions. All Rights Reserved.</p>
-                    </div>
-                </div>
-            </footer>
+           
         </div>
     );
 }
