@@ -91,12 +91,16 @@ export default function DigitalMarketingPage() {
                 Create powerful marketing campaigns that drive engagement, generate leads, and increase revenue.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
+               <Link href={"/start-project"}>
                 <Button className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold shadow-lg px-8">
                   Get Marketing Strategy
                 </Button>
+               </Link>
+                <Link href={"tel:+6421121764"}>
                 <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 px-8">
                   Schedule Consultation
                 </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>

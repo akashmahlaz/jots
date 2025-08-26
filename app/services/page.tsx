@@ -39,7 +39,7 @@ const ServiceCard = ({ icon, title, description, children }: ServiceCardProps) =
         <ul className="space-y-2 text-slate-600 dark:text-slate-400">
             {children}
         </ul>
-        <a href="#" className="inline-block mt-6 font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors">
+        <a href={`/services/${title.toLowerCase().replace(/\s+/g, '-')}`} className="inline-block mt-6 font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors">
             Learn More &rarr;
         </a>
     </div>
@@ -244,7 +244,7 @@ export default function ServicesPage() {
                         <p className="mt-6 text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
                             We craft stunning websites, build powerful applications, and execute data-driven marketing strategies to help your business thrive in the digital landscape.
                         </p>
-                        <a href="#contact" className="mt-8 inline-block bg-gradient-to-tl from-red-500 to-amber-500 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-amber-700 transition-transform transform hover:scale-105">
+                        <a href="tel:+6421121764" className="mt-8 inline-block bg-gradient-to-tl from-red-500 to-amber-500 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-amber-700 transition-transform transform hover:scale-105">
                             Get a Free Consultation
                         </a>
                     </div>
@@ -349,7 +349,7 @@ export default function ServicesPage() {
                     <div className="container mx-auto px-6 py-20 text-center">
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Ready to Start Your Project?</h2>
                         <p className="mt-4 text-lg text-amber-200 dark:text-amber-300 max-w-2xl mx-auto">Let's talk about how we can help you achieve your goals. Our team is ready to provide a free, no-obligation consultation.</p>
-                        <a href="#" className="mt-8 inline-block bg-white text-amber-600 font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-slate-100 transition-transform transform hover:scale-105">
+                        <a href="/contact" className="mt-8 inline-block bg-white text-amber-600 font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-slate-100 transition-transform transform hover:scale-105">
                             Schedule a Call
                         </a>
                     </div>

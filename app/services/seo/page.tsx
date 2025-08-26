@@ -91,12 +91,16 @@ export default function SEOPage() {
                 Get a comprehensive SEO audit and strategy to dominate search results and attract more customers.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href={"/start-project"}>
                 <Button className="bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-semibold shadow-lg px-8">
                   Get Free SEO Audit
                 </Button>
+                </Link>
+                <Link href={"tel:+6421121764"}>
                 <Button variant="outline" className="border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 px-8">
                   Schedule Consultation
                 </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>

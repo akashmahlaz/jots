@@ -31,7 +31,7 @@ export default function Footer() {
           <h4 className="font-semibold text-md">Contact</h4>
           <p className="text-sm mt-2">Phone: +64 21 112 1761</p>
           <p className="text-sm">WhatsApp: +91 7814002784</p>
-          <p className="text-sm">Email: <Link href="mailto:contact@yourcompany.com" className="underline">contact@yourcompany.com</Link></p>
+          <p className="text-sm">Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
           <p className="text-sm mt-2">Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
         </div>
       </div>

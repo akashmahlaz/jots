@@ -1,25 +1,99 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Phone, Mail, MapPin, Copy, Check, MessageCircle } from "lucide-react"
-import Footer from "@/components/Footer"
-
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Phone, Mail, MapPin, Copy, Check, MessageCircle } from "lucide-react";
+import Footer from "@/components/Footer";
+import { toast } from "sonner";
 
 export default function ContactPage() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    subject: "",
+    message: "",
+    newsletter: false,
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSelectChange = (value: string) => {
+    setFormData((prev) => ({ ...prev, service: value }));
+  };
+
+  const handleCheckboxChange = (checked: boolean) => {
+    setFormData((prev) => ({ ...prev, newsletter: checked }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast.success("Message Sent!", {
+          description:
+            "Thank you for reaching out. We'll get back to you soon.",
+        });
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          service: "",
+          subject: "",
+          message: "",
+          newsletter: false,
+        });
+      } else {
+        const errorData = await response.json();
+        toast.error("Error", {
+          description:
+            errorData.message || "Failed to send message. Please try again.",
+        });
+      }
+    } catch (error) {
+      toast.error("Error", {
+        description: "An unexpected error occurred. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="flex flex-col">
@@ -35,8 +109,8 @@ export default function ContactPage() {
             Contact Us
           </motion.h1>
           <p className="opacity-90 text-lg">
-            We’re here to help. Reach us via phone, WhatsApp, email, or by filling out the form below.  
-            Our team responds within 24 hours.
+            We’re here to help. Reach us via phone, WhatsApp, email, or by
+            filling out the form below. Our team responds within 24 hours.
           </p>
         </div>
       </section>
@@ -44,42 +118,94 @@ export default function ContactPage() {
       {/* Main Content */}
       <section className="py-16 bg-background">
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 px-6 max-w-6xl">
-          
           {/* Contact Form */}
           <Card className="shadow-xl border border-muted">
             <CardHeader>
-              <CardTitle className="text-xl font-semibold">Send Us a Message</CardTitle>
+              <CardTitle className="text-xl font-semibold">
+                Send Us a Message
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Input placeholder="Full Name *" required />
-                  <Input type="email" placeholder="Email Address *" required />
+                  <Input
+                    name="name"
+                    placeholder="Full Name *"
+                    required
+                    value={formData.name}
+                    onChange={handleInputChange}
+                  />
+                  <Input
+                    name="email"
+                    type="email"
+                    placeholder="Email Address *"
+                    required
+                    value={formData.email}
+                    onChange={handleInputChange}
+                  />
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Input type="tel" placeholder="Phone Number" />
-                  <Select>
+                  <Input
+                    name="phone"
+                    type="tel"
+                    placeholder="Phone Number"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                  />
+                  <Select
+                    name="service"
+                    onValueChange={handleSelectChange}
+                    value={formData.service}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select Topic" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="web">Website Development</SelectItem>
-                      <SelectItem value="app">Mobile App Development</SelectItem>
+                      <SelectItem value="app">
+                        Mobile App Development
+                      </SelectItem>
                       <SelectItem value="seo">SEO & Marketing</SelectItem>
-                      <SelectItem value="support">Support & Maintenance</SelectItem>
+                      <SelectItem value="support">
+                        Support & Maintenance
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <Input type="text" placeholder="Subject" />
-                <Textarea placeholder="Your Message *" rows={5} required />
+                <Input
+                  name="subject"
+                  type="text"
+                  placeholder="Subject"
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                />
+                <Textarea
+                  name="message"
+                  placeholder="Your Message *"
+                  rows={5}
+                  required
+                  value={formData.message}
+                  onChange={handleInputChange}
+                />
                 <div className="flex items-center gap-2">
-                  <Checkbox id="newsletter" />
-                  <label htmlFor="newsletter" className="text-sm text-muted-foreground">
+                  <Checkbox
+                    id="newsletter"
+                    checked={formData.newsletter}
+                    onCheckedChange={handleCheckboxChange}
+                  />
+                  <label
+                    htmlFor="newsletter"
+                    className="text-sm text-muted-foreground"
+                  >
                     Subscribe to our newsletter
                   </label>
                 </div>
-                <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white">
-                  Send Message
+                <Button
+                  type="submit"
+                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
@@ -87,7 +213,6 @@ export default function ContactPage() {
 
           {/* Contact Info */}
           <div className="space-y-6">
-            
             {/* Phone */}
             <Card className="hover:shadow-md transition-all border border-muted">
               <CardContent className="flex items-center justify-between p-6">
@@ -98,8 +223,15 @@ export default function ContactPage() {
                     <p className="text-muted-foreground">+64 21 112 1761</p>
                   </div>
                 </div>
-                <button onClick={() => handleCopy("+64 21 112 1761")} className="text-muted-foreground">
-                  {copied ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
+                <button
+                  onClick={() => handleCopy("+64 21 112 1761")}
+                  className="text-muted-foreground"
+                >
+                  {copied ? (
+                    <Check className="w-5 h-5 text-green-600" />
+                  ) : (
+                    <Copy className="w-5 h-5" />
+                  )}
                 </button>
               </CardContent>
             </Card>

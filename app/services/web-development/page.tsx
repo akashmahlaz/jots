@@ -217,7 +217,7 @@ export default function WebDevelopmentPage() {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
-              <Link href="/#contact">
+              <Link href="tel:+6421121764">
                 <Button size="lg" variant="outline" className="px-10 py-4 text-lg border-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">
                   <Phone className="mr-2 h-5 w-5" />
                   Free Consultation
@@ -456,7 +456,7 @@ export default function WebDevelopmentPage() {
                       <ArrowRight className="ml-3 h-6 w-6" />
                     </Button>
                   </Link>
-                  <Link href="/#contact">
+                  <Link href="tel:+6421121764">
                     <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-12 py-4 text-xl">
                       <Phone className="mr-3 h-6 w-6" />
                       Call Us Today
