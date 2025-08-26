@@ -70,7 +70,7 @@ const portfolioWebsites = [
     id: 3,
     title: "Healthcare Management System",
     category: "Healthcare",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
+    image: "/image.png",
     results: "500K Patients",
     tech: ["Vue.js", "Python", "MongoDB"],
     description: "HIPAA-compliant patient management system",
