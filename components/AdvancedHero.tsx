@@ -459,8 +459,8 @@ export function AdvancedHero() {
               </motion.div>
 
               {/* Social Proof */}
-              <motion.div variants={fadeIn} className="flex items-center gap-4">
-                <div className="flex -space-x-2">
+              <motion.div variants={fadeIn} className="flex  items-center gap-4">
+                {/* <div className="flex -space-x-2">
                   {testimonials.map((testimonial, index) => (
                     <Tooltip key={index}>
                       <TooltipTrigger asChild>
@@ -480,11 +480,11 @@ export function AdvancedHero() {
                       </TooltipContent>
                     </Tooltip>
                   ))}
-                </div>
-                <div className="text-xs">
+                </div> */}
+                {/* <div className="text-xs">
                   <div className="font-medium text-foreground">Join 500+ happy clients</div>
                   <div className="text-muted-foreground">⭐⭐⭐⭐⭐ (4.9/5 rating)</div>
-                </div>
+                </div> */}
               </motion.div>
             </motion.div>
 
