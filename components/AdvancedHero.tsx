@@ -415,18 +415,18 @@ export function AdvancedHero() {
 
               {/* Trust Indicators */}
               <motion.div variants={fadeIn}>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 text-sm">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-6 w-6 text-green-500" />
-                    <span className="font-bold text-foreground text-lg">Free Domain</span>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-sm">
+                  <div className="flex items-center">
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <span className="font-mono text-foreground text-sm">Free Domain</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-6 w-6 text-green-500" />
-                    <span className="font-bold text-foreground text-lg">Free Design Mockup</span>
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <span className="font-mono text-foreground ">Free Website Design</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-6 w-6 text-green-500" />
-                    <span className="font-bold text-foreground text-lg">100% Satisfaction</span>
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <span className="font-mono text-foreground ">24/7 Support</span>
                   </div>
                 </div>
               </motion.div>
@@ -435,7 +435,7 @@ export function AdvancedHero() {
               <motion.div variants={fadeIn}>
                 <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 sm:pt-8 border-t border-border/70">
                   <div className="text-center">
-                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
+                    <div className="text-xs sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
                       500+
                       <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-red-500" />
                     </div>
@@ -446,7 +446,7 @@ export function AdvancedHero() {
                       24hr
                       <Clock className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-amber-500" />
                     </div>
-                    <div className="text-xs sm:text-sm text-muted-foreground">Average Delivery</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Average Support</div>
                   </div>
                   <div className="text-center">
                     <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
@@ -481,7 +481,7 @@ export function AdvancedHero() {
                     </Tooltip>
                   ))}
                 </div>
-                <div className="text-sm">
+                <div className="text-xs">
                   <div className="font-medium text-foreground">Join 500+ happy clients</div>
                   <div className="text-muted-foreground">⭐⭐⭐⭐⭐ (4.9/5 rating)</div>
                 </div>
