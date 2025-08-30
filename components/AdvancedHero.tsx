@@ -493,7 +493,7 @@ export function AdvancedHero() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="relative order-2 lg:order-2"
+              className="relative order-2 lg:order-2 hidden lg:block"
             >
               <Card className="bg-background   ">
                 <CardContent className="p-6">
