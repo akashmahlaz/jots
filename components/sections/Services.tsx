@@ -11,9 +11,7 @@ import {
   CheckCircle2,
   Star,
   Users,
-  Clock,
-  ChevronLeft,
-  ChevronRight
+  Clock
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -101,14 +99,6 @@ export default function Services() {
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 },
-  }
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % services.length)
-  }
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + services.length) % services.length)
   }
 
   return (
@@ -255,24 +245,6 @@ export default function Services() {
 
             {/* Mobile Horizontal Scroll */}
             <div className="lg:hidden relative">
-              {/* Navigation Arrows */}
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={prevSlide}
-                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm border-border shadow-lg hover:bg-background"
-              >
-                <ChevronLeft className="h-3 w-3" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={nextSlide}
-                className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm border-border shadow-lg hover:bg-background"
-              >
-                <ChevronRight className="h-3 w-3" />
-              </Button>
-
               {/* Horizontal Scrollable Container */}
               <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-4 px-4">
                 {services.map((service, index) => (

@@ -442,14 +442,14 @@ export function AdvancedHero() {
                     <div className="text-xs sm:text-sm text-muted-foreground">Websites Launched</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
+                    <div className="text-xs sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
                       24hr
                       <Clock className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-amber-500" />
                     </div>
                     <div className="text-xs sm:text-sm text-muted-foreground">Average Support</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
+                    <div className="text-xs sm:text-2xl lg:text-3xl font-bold text-foreground flex items-center justify-center gap-1">
                       4.9★
                       <Heart className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5 text-rose-500" />
                     </div>
