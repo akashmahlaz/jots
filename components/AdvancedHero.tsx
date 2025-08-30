@@ -189,7 +189,7 @@ export function AdvancedHero() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentButtonText((prev) => (prev + 1) % buttonTexts.length)
-    }, 4000)
+    }, 7000)
 
     return () => clearInterval(interval)
   }, [])
