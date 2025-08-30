@@ -258,7 +258,7 @@ export function AdvancedHero() {
                 <Alert className="border border-border bg-muted/40 text-foreground">
                   <Sparkles className="h-4 w-4 text-primary" />
                   <AlertDescription>
-                    🔥 <strong>Limited Time:</strong> Get your website live in 24 hours + Free domain worth $15!
+                    🔥 <strong>Limited Time:</strong> Get your website live in 1 Week + Free domain worth $15!
                   </AlertDescription>
                 </Alert>
               </motion.div>
@@ -279,9 +279,9 @@ export function AdvancedHero() {
                   Build
                   <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 bg-clip-text text-transparent">
                     {" "}
-                    Enterprise-Grade{" "}
+                    Professional Websites{" "}
                   </span>
-                  Digital Solutions
+                  {" "} And Apps
                 </h1>
                 
                 <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl text-center lg:text-left font-light">
@@ -376,7 +376,7 @@ export function AdvancedHero() {
                           <div className={`text-center text-sm mt-2 ${feedback.includes("success") ? "text-green-600" : "text-red-600"}`}>{feedback}</div>
                         )}
                       </form>
-                      <Link href={"tel:7814902022"}>
+                      <Link href={"tel:+64 21 112 1761"}>
                         <Button variant="ghost" className="w-full dark:bg-gray-300 dark:text-slate-900 border-gray-500 border dark:hover:bg-gray-400">
                           Or Direct Call Now
                         </Button>
@@ -468,7 +468,7 @@ export function AdvancedHero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="relative order-2 lg:order-2"
             >
-              <Card className="bg-card/90 backdrop-blur-lg border border-border shadow-2xl">
+              <Card className="bg-background   ">
                 <CardContent className="p-6">
                   {/* Carousel Header */}
                   <div className="flex items-center justify-between mb-6">
@@ -485,7 +485,7 @@ export function AdvancedHero() {
                       >
                         {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                       </Button>
-                      <Badge className="bg-green-900/30 text-green-300 border border-green-700 dark:bg-green-900/30">
+                      <Badge className="bg-amber-900/30 text-amber-300 border border-amber-700 dark:bg-amber-900/30">
                         Auto-updating
                       </Badge>
                     </div>
@@ -589,28 +589,28 @@ export function AdvancedHero() {
                         View Portfolio
                       </Button>
                     </Link>
-                    <Link href={"https://sailorsplatform.com"}>
+                    {/* <Link href={"https://sailorsplatform.com"}>
                       <Button className="bg-muted hover:bg-muted/70 text-foreground border border-border">
                         <Code className="mr-2 h-4 w-4" />
                         Live Demo
                       </Button>
-                    </Link>
+                    </Link> */}
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Floating Success Metrics */}
+              {/* Floating Success Metrics 
               <div className="absolute -top-4 -right-4 bg-gradient-to-r from-green-500 to-lime-500 text-primary-foreground rounded-lg p-3 shadow-xl animate-bounce">
                 <div className="text-sm font-bold">Live Now!</div>
                 <div className="text-xs opacity-90">24 websites launched today</div>
-              </div>
+              </div> */}
 
-              <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-purple-500 to-red-500 text-primary-foreground rounded-lg p-3 shadow-xl">
+              {/* <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-purple-500 to-red-500 text-primary-foreground rounded-lg p-3 shadow-xl">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-300 rounded-full animate-pulse" />
-                  <span className="text-sm font-medium">Next slot: 2 hours</span>
+                {  /* <span className="text-sm font-medium">Next slot: 2 hours</span>*
                 </div>
-              </div>
+              </div>*/} 
             </motion.div>
           </div>
         </div>

@@ -158,7 +158,7 @@ export default function ContactPage() {
                     value={formData.service}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select Topic" />
+                      <SelectValue placeholder="Select Service" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="web">Website Development</SelectItem>
@@ -175,13 +175,13 @@ export default function ContactPage() {
                 <Input
                   name="subject"
                   type="text"
-                  placeholder="Subject"
+                  placeholder="Project Details"
                   value={formData.subject}
                   onChange={handleInputChange}
                 />
                 <Textarea
                   name="message"
-                  placeholder="Your Message *"
+                  placeholder="Project Discription *"
                   rows={5}
                   required
                   value={formData.message}
@@ -270,7 +270,7 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            {/* Address */}
+            {/* Address 
             <Card className="hover:shadow-md transition-all border border-muted">
               <CardContent className="flex items-start gap-4 p-6">
                 <MapPin className="w-5 h-5 text-indigo-600 mt-1" />
@@ -282,31 +282,19 @@ export default function ContactPage() {
                   </p>
                 </div>
               </CardContent>
-            </Card>
+            </Card>*/}
 
             {/* Company Details */}
             <Card className="hover:shadow-md transition-all border border-muted">
               <CardHeader>
-                <CardTitle>Company Information</CardTitle>
+                <CardTitle>Office Hours</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="text-sm text-muted-foreground space-y-2">
-                  <li><strong>Company No:</strong> 9303224</li>
-                  <li><strong>NZBN:</strong> 9429052551178</li>
-                  <li><strong>Status:</strong> Registered</li>
-                  <li><strong>Date Registered:</strong> January 6, 2025</li>
-                  <li><strong>Entity Type:</strong> NZ Limited Company</li>
-                  <li><strong>Annual Return:</strong> March</li>
-                  <li>
-                    <a
-                      href="https://companiesregister.companiesoffice.govt.nz/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-indigo-600 hover:underline"
-                    >
-                      Companies Office: View
-                    </a>
-                  </li>
+                  <li><strong>Monday to Friday:</strong> 8:00am to 5:30pm</li>
+                  <li><strong>Saturday & Sunday:</strong>By prior arrangement</li>
+                 
+                  
                 </ul>
               </CardContent>
             </Card>
@@ -318,11 +306,11 @@ export default function ContactPage() {
       <section className="h-[400px]">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4842.798030881393!2d168.350833!3d-46.417500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0aa96637c5a87d%3A0x500ef868479a0a0!2sGladstone%2C%20Invercargill%209810%2C%20New%20Zealand!5e0!3m2!1sen!2snz!4v1700000000000!5m2!1sen!2snz"
-          width="100%"
-          height="100%"
+          width="70%"
+          height="70%"
           allowFullScreen
           loading="lazy"
-          className="border-0 rounded-4xl w-full h-full"
+          className="border-0 rounded-2xl w-2/2 h-2/3 mx-auto"
         ></iframe>
       </section>
      <Footer/>
