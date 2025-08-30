@@ -29,7 +29,8 @@ import {
   BarChart3,
   Monitor,
   PhoneCall,
-  Phone
+  Phone,
+  Smartphone
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -166,6 +167,9 @@ export function AdvancedHero() {
   const [isPlaying, setIsPlaying] = useState(true)
   const [showDialog, setShowDialog] = useState(false)
   const [progress] = useState(94)
+  const [currentButtonText, setCurrentButtonText] = useState(0)
+
+  const buttonTexts = ["Create Website", "Build App"]
 
   const { scrollY } = useScroll()
   const y1 = useTransform(scrollY, [0, 300], [0, -50])
@@ -180,6 +184,15 @@ export function AdvancedHero() {
     }, 5000)
     return () => clearInterval(timer)
   }, [isPlaying])
+
+  // Rotate button text every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentButtonText((prev) => (prev + 1) % buttonTexts.length)
+    }, 3000)
+
+    return () => clearInterval(interval)
+  }, [])
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -293,9 +306,18 @@ export function AdvancedHero() {
               {/* Two Main CTAs */}
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
                 <Link href={"start-project"}>
-                  <Button size="lg" className="w-full h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base">
-                    Start Project
-                    <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                  <Button size="lg" className="w-full h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
+                    <motion.span
+                      key={currentButtonText}
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -20, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="inline-flex items-center"
+                    >
+                      {buttonTexts[currentButtonText]}
+                      <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
+                    </motion.span>
                   </Button>
                 </Link>
                 <Dialog open={showDialog} onOpenChange={setShowDialog}>
