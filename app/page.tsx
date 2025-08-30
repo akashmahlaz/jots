@@ -8,12 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { WorkSection } from "@/components/sections/Work";
 import { ContactSection } from "@/components/sections/Contact";
 
-import { PremiumHero } from "@/components/premium-hero";
 import Services from "@/components/sections/Services";
 
 import { TeamSection } from "@/components/sections/team";
 import { FAQSection } from "@/components/sections/FAQ";
-import Footer from "@/components/Footer";
+
 import { FeaturedProjects } from "@/components/sections/projects";
 
 export default function Home() {
@@ -24,7 +23,7 @@ export default function Home() {
       <FeaturedProjects/>
       <TeamSection/>
       <FAQSection/>
-      <Footer/>
+      
     </main>
   );
 }

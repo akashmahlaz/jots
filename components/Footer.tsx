@@ -13,8 +13,8 @@ export default function Footer() {
           <h3 className="font-bold text-lg">Jot1ko</h3>
          
           <h4>Office Hours</h4>
-            <p className="text-sm mt-4">Monday to Friday: 8:00am to 5:30pm</p>
-            <p className="text-sm mt-2">Saturday & Sunday: By prior arrangement</p>
+            <p className="text-sm text-lg">Monday to Friday: 8:00am to 5:30pm</p>
+            <p className="text-sm text-lg">Saturday & Sunday: By prior arrangement</p>
           {/* Social Media */}
           <div className="flex gap-2 mt-4">
             <Link href="https://www.facebook.com/jot1ko">
@@ -42,7 +42,7 @@ export default function Footer() {
             <li><Link href="/">Home</Link></li>
             <li><Link href="/Terms-and-Conditions">Terms and Conditions</Link></li>
             <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link href="/career">Career</Link></li>
+            
           </ul>
         </div>
 
@@ -50,8 +50,8 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold text-md">Contact</h4>
           <p className="text-sm mt-2">Phone: +64 21 112 1761</p>
-          <p className="text-sm">WhatsApp: +91 7814002784</p>
-          <p className="text-sm">Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
+          <p className="text-sm mt-2">WhatsApp: +91 7814002784</p>
+          <p className="text-sm mt-2">Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
           <p className="text-sm mt-2">Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
         </div>
       </div>

@@ -15,7 +15,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Phone, Mail, MapPin, Copy, Check, MessageCircle } from "lucide-react";
-import Footer from "@/components/Footer";
+
 import { toast } from "sonner";
 
 export default function ContactPage() {
@@ -313,7 +313,7 @@ export default function ContactPage() {
           className="border-0 rounded-2xl w-2/2 h-2/3 mx-auto"
         ></iframe>
       </section>
-     <Footer/>
+   
     </div>
    
   )

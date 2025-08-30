@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { AdvancedNavbar } from "@/components/AdvancedNavbar";
 import { SessionProvider } from "next-auth/react";
 import { Toaster } from "@/components/ui/sonner";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,8 +18,20 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Nova Digital - Professional Websites in 24 Hours",
-  description: "Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included.",
+  title: "Jot1ko - Professional Websites in 1 Week",
+  description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create apps ",
+  metadataBase: new URL("https://jot1ko.com"),
+  openGraph: {
+    title: "Jot1ko - Professional Websites in 1 Week",
+    description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create a website in 1 Week",
+    images: ["https://jot1ko.com/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jot1ko - Professional Websites in 1 Week",
+    description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create a website in 1 Week",
+    images: ["https://jot1ko.com/og-image.png"],
+  },
 };
 
 export default function RootLayout({
@@ -42,6 +55,7 @@ html {
           <ThemeProvider>
             <AdvancedNavbar />
             {children}
+            <Footer/>
             <Toaster position="top-center" richColors closeButton />
           </ThemeProvider>
         </SessionProvider>
