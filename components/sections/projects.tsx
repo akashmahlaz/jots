@@ -5,8 +5,9 @@ import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { TrendingUp, Rocket } from "lucide-react"
+import { TrendingUp, Rocket, ChevronLeft, ChevronRight } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
 
 // Featured Projects Data
 const featuredProjects = [
@@ -53,6 +54,8 @@ const featuredProjects = [
 ]
 
 export function FeaturedProjects() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+
   const container = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
@@ -61,6 +64,14 @@ export function FeaturedProjects() {
   const item = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeInOut } },
+  }
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % featuredProjects.length)
+  }
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length)
   }
 
   return (
@@ -86,13 +97,13 @@ export function FeaturedProjects() {
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
+        {/* Desktop Projects Grid */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={container}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="hidden lg:grid lg:grid-cols-4 gap-8"
         >
           {featuredProjects.map((project) => (
             <motion.div key={project.id} variants={item}>
@@ -137,6 +148,105 @@ export function FeaturedProjects() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Mobile Horizontal Scroll */}
+        <div className="lg:hidden relative">
+          {/* Navigation Arrows */}
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={prevSlide}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm border-border shadow-lg hover:bg-background"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={nextSlide}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm border-border shadow-lg hover:bg-background"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+
+          {/* Horizontal Scrollable Container */}
+          <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 px-4">
+            {featuredProjects.map((project, index) => (
+              <motion.div 
+                key={project.id} 
+                variants={item}
+                className="flex-shrink-0 w-72"
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ 
+                  opacity: index === currentIndex ? 1 : 0.7, 
+                  x: 0,
+                  scale: index === currentIndex ? 1 : 0.95
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <Card className="group overflow-hidden border-border hover:shadow-lg transition-all duration-300">
+                  
+                  {/* Image */}
+                  <div className="relative h-32 w-full overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <div className="absolute bottom-2 left-2">
+                      <Badge className="bg-primary/90 text-primary-foreground text-xs px-2 py-1">{project.category}</Badge>
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <CardHeader className="p-4 pb-2">
+                    <CardTitle className="text-base font-semibold line-clamp-2">{project.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-4 pt-0 space-y-3">
+                    <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {project.tech.slice(0, 2).map((tech, idx) => (
+                        <Badge key={idx} variant="outline" className="border-border text-muted-foreground bg-muted/40 text-xs px-2 py-1">{tech}</Badge>
+                      ))}
+                      {project.tech.length > 2 && (
+                        <Badge variant="outline" className="border-border text-muted-foreground bg-muted/40 text-xs px-2 py-1">
+                          +{project.tech.length - 2}
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 text-sm font-medium text-green-600">
+                      <TrendingUp className="h-4 w-4" />
+                      {project.results}
+                    </div>
+                    <Link href={project.link}>
+                      <Button size="sm" className="w-full bg-gradient-to-r from-red-600 to-amber-500 text-white hover:from-red-700 hover:to-amber-600 text-sm h-9">
+                        View Project
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Mobile Pagination Dots */}
+          <div className="flex justify-center gap-2 mt-6">
+            {featuredProjects.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  index === currentIndex 
+                    ? 'bg-primary w-6 shadow-md' 
+                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
