@@ -5,58 +5,110 @@ import Link from "next/link"
 
 export default function Footer() {
   return (
-    <footer className="bg-background  text-gray-700 dark:text-gray-200 py-8">
-      <div className="container mx-auto px-6 max-w-7xl grid md:grid-cols-3 gap-8">
-        
-        {/* About */}
-        <div>
-          <h3 className="font-bold text-lg">Jot1ko</h3>
-         
-          <h4>Office Hours</h4>
-            <p className="text-sm text-lg">Monday to Friday: 8:00am to 5:30pm</p>
-            <p className="text-sm text-lg">Saturday & Sunday: By prior arrangement</p>
-          {/* Social Media */}
-          <div className="flex gap-2 mt-4">
-            <Link href="https://www.facebook.com/jot1ko">
-              <Facebook className="w-8 h-8" />
-            </Link>
-            <Link href="https://www.instagram.com/jot1ko">
-              <Instagram className="w-8 h-8" />
-            </Link>
-              <Link href="https://www.twitter.com/jot1ko">
-                <Twitter className="w-8 h-8" />
+    <footer className="bg-background text-gray-700 dark:text-gray-200 py-8">
+      <div className="container mx-auto px-4 max-w-7xl">
+        {/* Mobile Layout */}
+        <div className="lg:hidden space-y-6">
+          {/* Company Info */}
+          <div className="text-center">
+            <h3 className="font-bold text-lg mb-3">Jot1ko</h3>
+            <div className="flex justify-center gap-3 mb-4">
+              <Link href="https://www.facebook.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Facebook className="w-6 h-6" />
               </Link>
-              <Link href="https://www.linkedin.com/company/jot1ko">
-                <Linkedin className="w-8 h-8" />
+              <Link href="https://www.instagram.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Instagram className="w-6 h-6" />
               </Link>
+              <Link href="https://www.twitter.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Twitter className="w-6 h-6" />
+              </Link>
+              <Link href="https://www.linkedin.com/company/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Linkedin className="w-6 h-6" />
+              </Link>
+            </div>
           </div>
-         
+
+          {/* Quick Links */}
+          <div className="text-center">
+            <h4 className="font-semibold text-sm mb-2">Quick Links</h4>
+            <div className="flex flex-wrap justify-center gap-4 text-xs">
+              <Link href="/" className="hover:underline">Home</Link>
+              <Link href="/Terms-and-Conditions" className="hover:underline">Terms</Link>
+              <Link href="/privacy-policy" className="hover:underline">Privacy</Link>
+            </div>
+          </div>
+
+          {/* Contact Info */}
+          <div className="text-center space-y-2">
+            <h4 className="font-semibold text-sm">Contact</h4>
+            <div className="text-xs space-y-1">
+              <p>📞 +64 21 112 1761</p>
+              <p>💬 +64 21 112 1761</p>
+              <p>📧 <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
+            </div>
+          </div>
+
+          {/* Office Hours */}
+          <div className="text-center">
+            <h4 className="font-semibold text-sm mb-2">Office Hours</h4>
+            <div className="text-xs space-y-1">
+              <p>Mon-Fri: 8:00am - 5:30pm</p>
+              <p>Sat-Sun: By appointment</p>
+            </div>
+          </div>
         </div>
 
-        {/*  */}
+        {/* Desktop Layout */}
+        <div className="hidden lg:grid lg:grid-cols-3 gap-8">
+          {/* About */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Jot1ko</h3>
+            <h4 className="font-semibold text-sm mb-2">Office Hours</h4>
+            <div className="text-sm space-y-1 mb-4">
+              <p>Monday to Friday: 8:00am to 5:30pm</p>
+              <p>Saturday & Sunday: By prior arrangement</p>
+            </div>
+            {/* Social Media */}
+            <div className="flex gap-3">
+              <Link href="https://www.facebook.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Facebook className="w-6 h-6" />
+              </Link>
+              <Link href="https://www.instagram.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Instagram className="w-6 h-6" />
+              </Link>
+              <Link href="https://www.twitter.com/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Twitter className="w-6 h-6" />
+              </Link>
+              <Link href="https://www.linkedin.com/company/jot1ko" className="hover:opacity-80 transition-opacity">
+                <Linkedin className="w-6 h-6" />
+              </Link>
+            </div>
+          </div>
 
-        {/* Quick Links */}
-        <div>
-          <h4 className="font-semibold text-md">Quick Links</h4>
-          <ul className="mt-2 space-y-1 text-sm">
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/Terms-and-Conditions">Terms and Conditions</Link></li>
-            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-            
-          </ul>
-        </div>
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/" className="hover:underline">Home</Link></li>
+              <li><Link href="/Terms-and-Conditions" className="hover:underline">Terms and Conditions</Link></li>
+              <li><Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link></li>
+            </ul>
+          </div>
 
-        {/* Contact */}
-        <div>
-          <h4 className="font-semibold text-md">Contact</h4>
-          <p className="text-sm mt-2">Phone: +64 21 112 1761</p>
-          <p className="text-sm mt-2">WhatsApp: +64 21 112 1761 </p>
-          <p className="text-sm mt-2">Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
-          <p className="text-sm mt-2">Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
+          {/* Contact */}
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Contact</h4>
+            <div className="space-y-2 text-sm">
+              <p>Phone: +64 21 112 1761</p>
+              <p>WhatsApp: +64 21 112 1761</p>
+              <p>Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
+              <p>Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+      <div className="mt-8 text-center text-xs lg:text-sm text-gray-500 dark:text-gray-400">
         &copy; {new Date().getFullYear()} Jot1ko. All rights reserved.
       </div>
     </footer>
