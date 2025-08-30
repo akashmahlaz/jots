@@ -16,8 +16,8 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { useState } from "react"
 
+// Data is kept clean, without styling-specific properties like gradients
 const services = [
   {
     id: "web-development",
@@ -31,8 +31,6 @@ const services = [
     deliveryTime: "2-4 weeks",
     rating: "4.9",
     projects: "250+",
-    gradient: "from-blue-500 to-cyan-500",
-    bgGradient: "from-blue-100/40 to-cyan-100/40 dark:from-blue-900/20 dark:to-cyan-900/20",
     href: "/services/web-development",
   },
   {
@@ -47,8 +45,6 @@ const services = [
     deliveryTime: "3-6 weeks",
     rating: "4.8",
     projects: "180+",
-    gradient: "from-violet-500 to-purple-500",
-    bgGradient: "from-violet-100/40 to-purple-100/40 dark:from-violet-900/20 dark:to-purple-900/20",
     href: "/services/app-development",
   },
   {
@@ -63,8 +59,6 @@ const services = [
     deliveryTime: "3-6 months",
     rating: "4.9",
     projects: "320+",
-    gradient: "from-emerald-500 to-green-500",
-    bgGradient: "from-emerald-100/40 to-green-100/40 dark:from-emerald-900/20 dark:to-green-900/20",
     href: "/services/seo",
   },
   {
@@ -79,15 +73,11 @@ const services = [
     deliveryTime: "1-3 months",
     rating: "4.8",
     projects: "400+",
-    gradient: "from-rose-500 to-pink-500",
-    bgGradient: "from-rose-100/40 to-pink-100/40 dark:from-rose-900/20 dark:to-pink-900/20",
     href: "/services/digital-marketing",
   },
 ]
 
 export default function Services() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -98,243 +88,139 @@ export default function Services() {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100 } },
   }
 
   return (
-    <section className="relative py-12 lg:py-20 bg-background overflow-hidden">
-      {/* Enhanced Background Pattern */}
-      <div className="absolute inset-0 opacity-30 dark:opacity-20">
-        <div className="w-full h-full bg-[linear-gradient(90deg,rgba(120,120,120,0.1)_1px,transparent_1px),linear-gradient(rgba(120,120,120,0.1)_1px,transparent_1px)] dark:bg-[linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-      </div>
-
-      {/* Subtle Gradient Overlays */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-72 h-72 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-gradient-to-tl from-purple-500/10 to-pink-500/10 rounded-full blur-3xl"></div>
+    <section className="relative py-16 lg:py-24 bg-background overflow-hidden">
+      {/* Subtle Background Elements */}
+      <div className="absolute inset-0 opacity-20 dark:opacity-10">
+        <div className="w-full h-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
       </div>
 
       <div className="container relative mx-auto px-4">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={containerVariants}
           className="max-w-7xl mx-auto"
         >
-          {/* Enhanced Header */}
+          {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-12 lg:mb-16">
-            <Badge className="bg-gradient-to-r from-violet-600 to-purple-600 text-white border-0 px-3 py-1 text-xs sm:text-sm mb-4 shadow-lg">
+            <Badge variant="default" className="px-4 bg-gradient-to-r from-purple-500 to-red-600 py-1 text-sm mb-4">
               Our Services
             </Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4 leading-tight">
-              Comprehensive Digital Solutions
-              <span className="block text-lg sm:text-xl lg:text-2xl text-muted-foreground font-light mt-2">
-                for Your Business Growth
-              </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 tracking-tight">
+              Driving Your Digital Success
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              From web development to digital marketing, we provide end-to-end solutions 
-              to help your business thrive in the digital landscape.
+            <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
+              We deliver expert solutions across the digital spectrum to help your business achieve its goals and stand out from the competition.
             </p>
           </motion.div>
 
-          {/* Mobile Horizontal Scroll Container */}
-          <motion.div variants={itemVariants} className="relative">
-            {/* Desktop Grid */}
-            <div className="hidden lg:grid lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* Services Grid (Desktop) */}
+          <motion.div variants={itemVariants} className="hidden lg:grid lg:grid-cols-2 gap-8">
+            {services.map((service) => (
+              <motion.div key={service.id} variants={itemVariants} whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
+                <Card className="h-full bg-card/60 dark:bg-card/40 backdrop-blur-sm border-border/50 hover:border-primary transition-colors duration-300 shadow-lg">
+                  <CardContent className="p-6 h-full flex flex-col">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex-shrink-0 bg-gradient-to-r from-purple-500 to-red-600 w-14 h-14 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shadow-md">
+                        {service.icon}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl  font-bold text-foreground">{service.title}</h3>
+                        <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="my-4 pt-4 border-t border-border/50">
+                      <h4 className="text-sm font-semibold text-foreground mb-3">Key Features</h4>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                        {service.features.map((feature, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
+                            <span className="text-sm text-muted-foreground">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <div className="my-4 pt-4 border-t border-border/50">
+                      <h4 className="text-sm font-semibold text-foreground mb-3">Core Technologies</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {service.technologies.map((tech, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs ">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-auto pt-6 flex items-center justify-between">
+                      <span className="text-lg font-bold text-foreground">{service.price}</span>
+                      <Link href={service.href} passHref>
+                        <Button className="group">
+                          View Details
+                          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Services Horizontal Scroll (Mobile) */}
+          <motion.div variants={itemVariants} className="lg:hidden">
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-4 px-4">
               {services.map((service) => (
-                <motion.div key={service.id} variants={itemVariants} whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                  <Card
-                    className={`relative h-full overflow-hidden border border-border shadow-xl hover:shadow-2xl transition-all duration-300 rounded-xl bg-gradient-to-br ${service.bgGradient} backdrop-blur-sm`}
-                  >
-                    <CardContent className="relative p-6 h-full flex flex-col">
-                      {/* Icon & Title */}
+                <div key={service.id} className="flex-shrink-0 w-[85%] sm:w-[70%] snap-start">
+                  <Card className="h-full bg-card/60 dark:bg-card/40 backdrop-blur-sm border-border/50 shadow-lg">
+                    <CardContent className="p-5 h-full flex flex-col">
                       <div className="flex items-start gap-3 mb-4">
-                        <div
-                          className={`flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-r ${service.gradient} flex items-center justify-center text-white shadow-lg`}
-                        >
+                        <div className="flex-shrink-0 bg-gradient-to-r from-purple-500 to-red-600 w-12 h-12 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shadow-md">
                           {service.icon}
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-lg font-bold text-foreground mb-1">{service.title}</h3>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
+                          <h3 className="text-lg font-bold text-foreground">{service.title}</h3>
+                        </div>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{service.description}</p>
+                      
+                      <div className="grid grid-cols-3 gap-2 my-4 py-4 border-y border-border/50 text-center">
+                        <div>
+                          <p className="font-bold text-foreground text-sm flex items-center justify-center gap-1"><Star className="h-4 w-4 text-yellow-400"/> {service.rating}</p>
+                          <p className="text-xs text-muted-foreground">Rating</p>
+                        </div>
+                        <div>
+                          <p className="font-bold text-foreground text-sm flex items-center justify-center gap-1"><Users className="h-4 w-4 text-blue-400"/> {service.projects}</p>
+                          <p className="text-xs text-muted-foreground">Projects</p>
+                        </div>
+                        <div>
+                          <p className="font-bold text-foreground text-sm flex items-center justify-center gap-1"><Clock className="h-4 w-4 text-green-400"/> {service.deliveryTime}</p>
+                          <p className="text-xs text-muted-foreground">Timeline</p>
                         </div>
                       </div>
 
-                      {/* Features */}
-                      <div className="mb-4">
-                        <h4 className="text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">
-                          Key Features
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                          {service.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center gap-1">
-                              <CheckCircle2 className="h-3 w-3 text-emerald-500 flex-shrink-0" />
-                              <span className="text-xs text-muted-foreground">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Technologies */}
-                      <div className="mb-4">
-                        <h4 className="text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">
-                          Technologies
-                        </h4>
-                        <div className="flex flex-wrap gap-1">
-                          {service.technologies.map((tech, idx) => (
-                            <Badge
-                              key={idx}
-                              variant="outline"
-                              className="border-border text-foreground bg-background/50 text-xs"
-                            >
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Stats */}
-                      <div className="grid grid-cols-3 gap-2 mb-4 py-3 border-t border-border">
-                        <div className="text-center">
-                          <div className="flex items-center justify-center gap-1 text-sm font-bold text-foreground">
-                            <Star className="h-3 w-3 text-yellow-500" />
-                            {service.rating}
-                          </div>
-                          <div className="text-xs text-muted-foreground">Rating</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="flex items-center justify-center gap-1 text-sm font-bold text-foreground">
-                            <Users className="h-3 w-3 text-blue-500" />
-                            {service.projects}
-                          </div>
-                          <div className="text-xs text-muted-foreground">Projects</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="flex items-center justify-center gap-1 text-sm font-bold text-foreground">
-                            <Clock className="h-3 w-3 text-green-500" />
-                            {service.deliveryTime}
-                          </div>
-                          <div className="text-xs text-muted-foreground">Timeline</div>
-                        </div>
-                      </div>
-
-                      {/* CTA */}
-                      <div className="mt-auto">
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="text-sm font-bold text-foreground">{service.price}</div>
-                          <Badge className={`bg-gradient-to-r ${service.gradient} text-white border-0 text-xs px-2 py-1`}>
-                            Popular
-                          </Badge>
-                        </div>
-                        <Link href={service.href}>
-                          <Button
-                            className={`w-full bg-gradient-to-r ${service.gradient} hover:opacity-90 text-white font-semibold shadow-md transition-all group h-10 text-xs`}
-                          >
-                            Learn More
-                            <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
-                          </Button>
-                        </Link>
+                      <div className="mt-auto flex flex-col items-start gap-3">
+                         <span className="text-base font-bold text-foreground">{service.price}</span>
+                         <Link href={service.href} passHref className="w-full">
+                           <Button className="w-full group">
+                              View Details
+                             <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                           </Button>
+                         </Link>
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-
-            {/* Mobile Horizontal Scroll */}
-            <div className="lg:hidden relative">
-              {/* Horizontal Scrollable Container */}
-              <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-4 px-4">
-                {services.map((service, index) => (
-                  <motion.div 
-                    key={service.id} 
-                    variants={itemVariants}
-                    className="flex-shrink-0 w-64"
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ 
-                      opacity: index === currentIndex ? 1 : 0.7, 
-                      x: 0,
-                      scale: index === currentIndex ? 1 : 0.95
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Card
-                      className={`relative h-full overflow-hidden border border-border shadow-lg transition-all duration-300 rounded-lg bg-gradient-to-br ${service.bgGradient} backdrop-blur-sm`}
-                    >
-                      <CardContent className="relative p-3 h-full flex flex-col">
-                        {/* Icon & Title */}
-                        <div className="flex items-start gap-2 mb-3">
-                          <div
-                            className={`flex-shrink-0 w-8 h-8 rounded-md bg-gradient-to-r ${service.gradient} flex items-center justify-center text-white shadow-md`}
-                          >
-                            {service.icon}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="text-sm font-bold text-foreground mb-1">{service.title}</h3>
-                            <p className="text-xs text-muted-foreground line-clamp-3">{service.description}</p>
-                          </div>
-                        </div>
-
-                        {/* Quick Stats */}
-                        <div className="grid grid-cols-2 gap-2 mb-3 py-2 border-t border-border">
-                          <div className="text-center">
-                            <div className="flex items-center justify-center gap-1 text-xs font-bold text-foreground">
-                              <Star className="h-3 w-3 text-yellow-500" />
-                              {service.rating}
-                            </div>
-                            <div className="text-xs text-muted-foreground">Rating</div>
-                          </div>
-                          <div className="text-center">
-                            <div className="flex items-center justify-center gap-1 text-xs font-bold text-foreground">
-                              <Users className="h-3 w-3 text-blue-500" />
-                              {service.projects}
-                            </div>
-                            <div className="text-xs text-muted-foreground">Projects</div>
-                          </div>
-                        </div>
-
-                        {/* Price & CTA */}
-                        <div className="mt-auto">
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="text-xs font-bold text-foreground">{service.price}</div>
-                            <Badge className={`bg-gradient-to-r ${service.gradient} text-white border-0 text-xs px-2 py-1`}>
-                              Popular
-                            </Badge>
-                          </div>
-                          <Link href={service.href}>
-                            <Button
-                              className={`w-full bg-gradient-to-r ${service.gradient} hover:opacity-90 text-white font-semibold shadow-md transition-all group h-8 text-xs`}
-                            >
-                              Learn More
-                              <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                          </Link>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Mobile Pagination Dots */}
-              <div className="flex justify-center gap-2 mt-4">
-                {services.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      index === currentIndex 
-                        ? 'bg-primary w-4 shadow-md' 
-                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                    }`}
-                    aria-label={`Go to slide ${index + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
           </motion.div>
+          
         </motion.div>
       </div>
     </section>

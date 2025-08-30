@@ -306,7 +306,7 @@ export function AdvancedHero() {
               {/* Two Main CTAs */}
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
                 <Link href={"start-project"}>
-                  <Button size="lg" className="w-full h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
+                  <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-red-600 h-12 sm:h-14 px-6 sm:px-8 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
                     <div className="relative flex items-center min-w-[140px] justify-center">
                       <motion.div
                         key={currentButtonText}

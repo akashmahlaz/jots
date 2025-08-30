@@ -33,8 +33,8 @@ export default function Footer() {
             <h4 className="font-semibold text-sm mb-2">Quick Links</h4>
             <div className="flex flex-wrap justify-center gap-4 text-xs">
               <Link href="/" className="hover:underline">Home</Link>
-              <Link href="/Terms-and-Conditions" className="hover:underline">Terms</Link>
-              <Link href="/privacy-policy" className="hover:underline">Privacy</Link>
+              <Link href="/terms-and-conditions" className="hover:underline">Terms and Conditions</Link>
+              <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
             </div>
           </div>
 
@@ -90,7 +90,7 @@ export default function Footer() {
             <h4 className="font-semibold text-sm mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/" className="hover:underline">Home</Link></li>
-              <li><Link href="/Terms-and-Conditions" className="hover:underline">Terms and Conditions</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:underline">Terms and Conditions</Link></li>
               <li><Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link></li>
             </ul>
           </div>

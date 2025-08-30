@@ -174,7 +174,7 @@ export function FeaturedProjects() {
 									<Link href={project.link}>
 										<Button
 											size="sm"
-											className="w-full mt-2 bg-gradient-to-r from-red-600 to-amber-500 text-white hover:from-red-700 hover:to-amber-600 text-xs h-8"
+											className="w-full mt-2 bg-gradient-to-r from-purple-500 to-red-600 text-white hover:from-red-700 hover:to-amber-600 text-xs h-8"
 										>
 											View Project
 										</Button>
