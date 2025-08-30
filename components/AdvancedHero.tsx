@@ -185,11 +185,11 @@ export function AdvancedHero() {
     return () => clearInterval(timer)
   }, [isPlaying])
 
-  // Rotate button text every 3 seconds
+  // Rotate button text every 4 seconds for better readability
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentButtonText((prev) => (prev + 1) % buttonTexts.length)
-    }, 3000)
+    }, 4000)
 
     return () => clearInterval(interval)
   }, [])
@@ -307,17 +307,22 @@ export function AdvancedHero() {
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
                 <Link href={"start-project"}>
                   <Button size="lg" className="w-full h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
-                    <motion.span
-                      key={currentButtonText}
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -20, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="inline-flex items-center"
-                    >
-                      {buttonTexts[currentButtonText]}
-                      <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
-                    </motion.span>
+                    <div className="relative flex items-center min-w-[140px] justify-center">
+                      <motion.div
+                        key={currentButtonText}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ 
+                          duration: 0.6, 
+                          ease: "easeInOut"
+                        }}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        {buttonTexts[currentButtonText]}
+                      </motion.div>
+                    </div>
+                    <Rocket className="ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
                 <Dialog open={showDialog} onOpenChange={setShowDialog}>
