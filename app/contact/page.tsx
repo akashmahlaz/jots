@@ -243,7 +243,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold">WhatsApp</h3>
                   <a
-                    href="https://wa.me/917814002784"
+                    href="https://wa.me/64211121761"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline"
