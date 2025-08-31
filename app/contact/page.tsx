@@ -248,7 +248,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline"
                   >
-                    +91 7814002784
+                    +64 21 112 1761
                   </a>
                 </div>
               </CardContent>
