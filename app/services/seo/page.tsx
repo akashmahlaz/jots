@@ -28,7 +28,7 @@ export default function SEOPage() {
               SEO Services
             </h1>
             <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-              Comprehensive SEO strategies to improve your search rankings and drive organic traffic to your website.
+              Professional SEO services at just $4/hour. Get expert strategies to boost your search rankings, drive organic traffic, and grow your business affordably.
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default function SEOPage() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Starting Price</h4>
-                    <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">$1,499/month</p>
+                    <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">$4/Hour</p>
                   </div>
                   <div>
                     <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Timeline</h4>

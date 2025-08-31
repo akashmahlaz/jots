@@ -59,7 +59,7 @@ const services = [
     id: "seo",
     title: "SEO Services",
     icon: <Search className="h-6 w-6" />,
-    priceRange: "$150 - $500/month",
+    priceRange: "$4/hour",
     timeline: "2-6 months",
     features: ["Keyword Research", "On-Page SEO", "Link Building", "Analytics"],
     gradient: "from-emerald-500 to-green-500"
@@ -68,7 +68,7 @@ const services = [
     id: "digital-marketing",
     title: "Digital Marketing",
     icon: <TrendingUp className="h-6 w-6" />,
-    priceRange: "$200 - $800/month", 
+    priceRange: "$4/hour", 
     timeline: "1-3 months",
     features: ["Social Media", "PPC Ads", "Email Marketing", "Content Strategy"],
     gradient: "from-rose-500 to-pink-500"

@@ -28,7 +28,7 @@ export default function DigitalMarketingPage() {
               Digital Marketing Services
             </h1>
             <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-              Full-service digital marketing solutions including social media, PPC, email marketing, and brand strategy.
+              Professional digital marketing services at just $4/hour. Get expert campaigns for social media, PPC, email, and brand strategy—affordable and effective.
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default function DigitalMarketingPage() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Starting Price</h4>
-                    <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">$2,499/month</p>
+                    <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">$4/Hour</p>
                   </div>
                   <div>
                     <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-2">Timeline</h4>
