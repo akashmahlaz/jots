@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Jot1ko – Agency & SaaS Landing Website
 
-## Getting Started
+This repository powers the Jot1ko business and agency landing page—an enterprise-class, conversion-optimized marketing site for digital services. Built with Next.js and TypeScript, the site goes beyond a simple note app: it’s an interactive brochure for a technology and web solutions company, featuring:
 
-First, run the development server:
+Hero and Offer Sections with value-packed lead magnets (free domain, 1-week launch).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Service Showcase: Dynamic pages for web/app development, SEO, and digital marketing services with ratings, stats, and pricing details.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Project Portfolio: Carousel of featured projects from SaaS, Fintech, Healthcare, E-commerce with metrics and live result badges.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Team Profiles: Meet-the-team section for building trust and authority.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Contact and Inquiry Conversion: Custom forms (email/phone links), prominent CTAs, and FAQs to drive engagement and close deals.
 
-## Learn More
+Performance Stack: Vercel deployment, shadcn+Next.js UI, optimized fonts, minimal and professional design system for fast user journeys.
 
-To learn more about Next.js, take a look at the following resources:
+How this benefits you:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Launch a proven digital agency site in days—ideal for freelancers, tech consultancies, or SaaS ventures.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Accelerate sales cycles with credibility-building service presentations and instant inquiry capture.
 
-## Deploy on Vercel
+Easily adapt with your branding, add new sections, or localize for other service industries.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Website: jotko.vercel.app
