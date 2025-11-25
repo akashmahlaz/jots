@@ -270,19 +270,18 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            {/* Address 
+            {/* Address */}
             <Card className="hover:shadow-md transition-all border border-muted">
               <CardContent className="flex items-start gap-4 p-6">
                 <MapPin className="w-5 h-5 text-indigo-600 mt-1" />
                 <div>
-                  <h3 className="font-semibold">Registered Office</h3>
+                  <h3 className="font-semibold">Office Location</h3>
                   <p className="text-muted-foreground">
-                    Care of Simranjit Kaut Bhatti <br />
-                    23 Elm Crescent, Gladstone, Invercargill, 9810
+                    Chandigarh, Punjab, India
                   </p>
                 </div>
               </CardContent>
-            </Card>*/}
+            </Card>
 
             {/* Company Details */}
             <Card className="hover:shadow-md transition-all border border-muted">
