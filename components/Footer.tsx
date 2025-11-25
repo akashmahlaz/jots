@@ -42,8 +42,8 @@ export default function Footer() {
           <div className="text-center space-y-2">
             <h4 className="font-semibold text-sm">Contact</h4>
             <div className="text-xs space-y-1">
-              <p>📞 +64 21 112 1761</p>
-              <p>💬 +64 21 112 1761</p>
+              <p>📞 +91 78140 02784</p>
+              <p>💬 +91 78140 02784</p>
               <p>📧 <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
             </div>
           </div>
@@ -99,8 +99,8 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Contact</h4>
             <div className="space-y-2 text-sm">
-              <p>Phone: +64 21 112 1761</p>
-              <p>WhatsApp: +64 21 112 1761</p>
+              <p>Phone: +91 78140 02784</p>
+              <p>WhatsApp: +91 78140 02784</p>
               <p>Email: <Link href="mailto:info@jot1ko.com" className="underline">info@jot1ko.com</Link></p>
               <p>Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
             </div>

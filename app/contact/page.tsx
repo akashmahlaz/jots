@@ -220,11 +220,11 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-indigo-600 mt-1" />
                   <div>
                     <h3 className="font-semibold">Phone</h3>
-                    <p className="text-muted-foreground">+64 21 112 1761</p>
+                    <p className="text-muted-foreground">+91 78140 02784</p>
                   </div>
                 </div>
                 <button
-                  onClick={() => handleCopy("+64 21 112 1761")}
+                  onClick={() => handleCopy("+91 78140 02784")}
                   className="text-muted-foreground"
                 >
                   {copied ? (
@@ -248,7 +248,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline"
                   >
-                    +64 21 112 1761
+                    +91 78140 02784
                   </a>
                 </div>
               </CardContent>

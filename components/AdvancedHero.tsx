@@ -403,7 +403,7 @@ export function AdvancedHero() {
                           <div className={`text-center text-sm mt-2 ${feedback.includes("success") ? "text-green-600" : "text-red-600"}`}>{feedback}</div>
                         )}
                       </form>
-                      <Link href={"tel:+64 21 112 1761"}>
+                      <Link href={"tel:+91 78140 02784"}>
                         <Button variant="ghost" className="w-full dark:bg-gray-300 dark:text-slate-900 border-gray-500 border dark:hover:bg-gray-400">
                           Or Direct Call Now
                         </Button>
