@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     }
 
     const client = await clientPromise
-    const db = client.db('punjab_tech')
+    const db = client.db('jots_agency')
     
     // Create project submission object
     const projectSubmission: ProjectSubmission = {
@@ -91,7 +91,7 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('search')
     
     const client = await clientPromise
-    const db = client.db('punjab_tech')
+    const db = client.db('jots_agency')
     
     // Build query
     const query: any = {}

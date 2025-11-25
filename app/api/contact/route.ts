@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
 const recipients = [
-  "singh.lovepreet88@gmail.com",
   'akashdalla406@gmail.com',
   'akashdalla407@gmail.com',
   'akashdalla408@gmail.com',

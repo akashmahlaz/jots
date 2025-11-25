@@ -18,7 +18,7 @@ export async function PUT(
     }
 
     const client = await clientPromise
-    const db = client.db('punjab_tech')
+    const db = client.db('jots_agency')
     
     // Update project
     const result = await db.collection('projects').updateOne(
@@ -67,7 +67,7 @@ export async function DELETE(
     }
 
     const client = await clientPromise
-    const db = client.db('punjab_tech')
+    const db = client.db('jots_agency')
     
     // Delete project
     const result = await db.collection('projects').deleteOne(
@@ -110,7 +110,7 @@ export async function GET(
     }
 
     const client = await clientPromise
-    const db = client.db('punjab_tech')
+    const db = client.db('jots_agency')
     
     // Get single project
     const project = await db.collection('projects').findOne(
