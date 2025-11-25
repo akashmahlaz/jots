@@ -6,9 +6,9 @@ const recipients = [
   'akashdalla406@gmail.com',
   'akashdalla407@gmail.com',
   'akashdalla408@gmail.com',
-  'info@jot1ko.com',
-  'admin@jot1ko.com',
-  'career@jot1ko.com',
+  'info@punjabtech.online',
+  'admin@punjabtech.online',
+  'career@punjabtech.online',
 ]
 
 const transporter = nodemailer.createTransport({
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
     const confirmationOptions = {
       from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
       to: email,
-      subject: `Thank you for contacting Jots Agency!`,
+      subject: `Thank you for contacting Punjab Tech!`,
       html: `
         <h2>Thank you for reaching out, ${name}!</h2>
         <p>We have received your message and our team will get back to you soon.</p>
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
           <li><strong>Phone:</strong> ${phone}</li>
         </ul>
         <p>If you have any urgent queries, feel free to call us directly.</p>
-        <p>Best regards,<br/>Jots Agency Team</p>
+        <p>Best regards,<br/>Punjab Tech Team</p>
       `,
     }
     await transporter.sendMail(confirmationOptions)

@@ -1,6 +1,6 @@
-Jot1ko – Agency & SaaS Landing Website
+Punjab Tech – Agency & SaaS Landing Website
 
-This repository powers the Jot1ko business and agency landing page—an enterprise-class, conversion-optimized marketing site for digital services. Built with Next.js and TypeScript, the site goes beyond a simple note app: it’s an interactive brochure for a technology and web solutions company, featuring:
+This repository powers the Punjab Tech business and agency landing page—an enterprise-class, conversion-optimized marketing site for digital services. Built with Next.js and TypeScript, the site goes beyond a simple note app: it’s an interactive brochure for a technology and web solutions company, featuring:
 
 Hero and Offer Sections with value-packed lead magnets (free domain, 1-week launch).
 
@@ -22,4 +22,4 @@ Accelerate sales cycles with credibility-building service presentations and inst
 
 Easily adapt with your branding, add new sections, or localize for other service industries.
 
-Website: jotko.vercel.app
+Website: punjabtech.online

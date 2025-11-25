@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Admin Dashboard - Jots Agency',
+  title: 'Admin Dashboard - Punjab Tech',
   description: 'Administrative dashboard for project management and team operations.',
 }
 

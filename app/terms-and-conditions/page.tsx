@@ -1,10 +1,10 @@
 import React from 'react';
 
 const TermsAndConditions = () => {
-  const companyName = "Jot1ko";
+  const companyName = "Punjab Tech";
   const effectiveDate = "August 30, 2025";
-  const contactEmail = "info@jot1ko.com";
-  const websiteUrl = "https://www.jot1ko.com"; // Replace with your actual domain
+  const contactEmail = "info@punjabtech.online";
+  const websiteUrl = "https://punjabtech.online"; // Replace with your actual domain
   const governingLaw = "the laws of India";
   const jurisdiction = "Chandigarh, India";
 

@@ -261,10 +261,10 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold">Email</h3>
                   <a
-                    href="mailto:info@jot1ko.com"
+                    href="mailto:info@punjabtech.online"
                     className="text-indigo-600 hover:underline"
                   >
-                    info@jot1ko.com
+                    info@punjabtech.online
                   </a>
                 </div>
               </CardContent>

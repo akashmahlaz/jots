@@ -50,7 +50,7 @@ export function AdvancedNavbar() {
             <Sparkles className="h-5 w-5 text-white" />
           </div>
           <span className="bg-gradient-to-r from-red-500 via-orange-500 to-amber-600 bg-clip-text text-transparent font-extrabold tracking-wide">
-            Jot1ko
+            Punjab Tech
           </span>
         </Link>
 
@@ -186,7 +186,7 @@ export function AdvancedNavbar() {
                     <div className="rounded-lg bg-gradient-to-r from-red-500 to-amber-600 p-2 shadow-md shadow-red-500/30">
                       <Sparkles className="h-4 w-4 text-white" />
                     </div>
-                    <span className="font-bold text-lg bg-gradient-to-r from-red-500 to-amber-600 bg-clip-text text-transparent">Jot1ko</span>
+                    <span className="font-bold text-lg bg-gradient-to-r from-red-500 to-amber-600 bg-clip-text text-transparent">Punjab Tech</span>
                   </div>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="h-5 w-5 text-zinc-700 dark:text-zinc-200" />
@@ -307,7 +307,7 @@ export function AdvancedNavbar() {
 
                 {/* Mobile Footer */}
                 <div className="py-4 border-t border-zinc-200 dark:border-zinc-700 px-4">
-                  <p className="text-xs text-center text-zinc-500 dark:text-zinc-400">© 2024 Jot1ko. All rights reserved.</p>
+                  <p className="text-xs text-center text-zinc-500 dark:text-zinc-400">© 2024 Punjab Tech. All rights reserved.</p>
                 </div>
               </div>
             </SheetContent>

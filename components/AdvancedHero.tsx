@@ -306,7 +306,7 @@ export function AdvancedHero() {
               {/* Two Main CTAs */}
               <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
                 <Link href={"start-project"}>
-                  <Button size="lg" className="w-full bg-gradient-to-r from-purple-500 to-red-600 h-12 sm:h-14 px-6 sm:px-8 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
+                  <Button size="lg" className="w-full rounded-3xl p-4 bg-gradient-to-r from-purple-500 to-red-600 h-12 sm:h-14 px-6 sm:px-8 hover:from-red-700 hover:to-amber-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-sm sm:text-base relative overflow-hidden group">
                     <div className="relative flex items-center min-w-[140px] justify-center">
                       <motion.div
                         key={currentButtonText}
@@ -327,8 +327,8 @@ export function AdvancedHero() {
                 </Link>
                 <Dialog open={showDialog} onOpenChange={setShowDialog}>
                   <DialogTrigger asChild>
-                    <Button size="lg" variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 border-2 border-border text-foreground hover:bg-muted/50 font-semibold text-sm sm:text-base transition-all">
-                      Contact Us Now
+                    <Button size="lg" variant="outline" className="h-12 rounded-3xl p-4 sm:h-14 px-6 sm:px-8 border-2 border-border text-foreground hover:bg-muted/50 font-semibold text-sm sm:text-base transition-all">
+                      Contact Us
                       <Phone className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                     </Button>
                   </DialogTrigger>

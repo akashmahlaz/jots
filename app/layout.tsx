@@ -18,19 +18,19 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Jot1ko - Professional Websites in 1 Week",
+  title: "Punjab Tech - Professional Websites in 1 Week",
   description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create apps ",
-  metadataBase: new URL("https://jot1ko.com"),
+  metadataBase: new URL("https://punjabtech.online"),
   openGraph: {
-    title: "Jot1ko - Professional Websites in 1 Week",
+    title: "Punjab Tech - Professional Websites in 1 Week",
     description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create a website in 1 Week",
-    images: ["https://jot1ko.com/og-image.png"],
+    images: ["https://punjabtech.online/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jot1ko - Professional Websites in 1 Week",
+    title: "Punjab Tech - Professional Websites in 1 Week",
     description: "Free Domain, Free Logo, Free Mockup Design in one hour, 1 Week Launch Time, 24/7 Support. Get your professional website, mobile app, SEO & digital marketing handled by experts. Free domain, 1-hour mockup, 24/7 support included. Websites Launched in 1 Week with 99.99% Uptime SLA and Enterprise Security create a website in 1 Week",
-    images: ["https://jot1ko.com/og-image.png"],
+    images: ["https://punjabtech.online/og-image.png"],
   },
 };
 

@@ -178,7 +178,7 @@ export const sendClientConfirmation = async (projectData: any) => {
           <p>If you have any questions or need to add more details to your project, feel free to reply to this email or call us directly.</p>
 
           <p>Best regards,<br>
-          <strong>The Jots Agency Team</strong><br>
+          <strong>The Punjab Tech Team</strong><br>
           <a href="mailto:${process.env.EMAIL_FROM || process.env.EMAIL_USER}">${process.env.EMAIL_FROM || process.env.EMAIL_USER}</a></p>
         </div>
       </div>

@@ -93,7 +93,7 @@ export default function AdminDashboard() {
               Admin Dashboard
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400">
-              Welcome to the Jots Agency administrative portal
+              Welcome to the Punjab Tech administrative portal
             </p>
           </motion.div>
 
