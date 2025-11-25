@@ -102,7 +102,7 @@ export default function Footer() {
               <p>Phone: +91 78140 02784</p>
               <p>WhatsApp: +91 78140 02784</p>
               <p>Email: <Link href="mailto:info@punjabtech.online" className="underline">info@punjabtech.online</Link></p>
-              <p>Address: 23 Elm Crescent, Gladstone, Invercargill, 9810</p>
+              <p>Address: Chandigarh, Punjab, India</p>
             </div>
           </div>
         </div>

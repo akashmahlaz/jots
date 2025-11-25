@@ -305,7 +305,7 @@ export default function ContactPage() {
       {/* Map */}
       <section className="h-[400px]">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4842.798030881393!2d168.350833!3d-46.417500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0aa96637c5a87d%3A0x500ef868479a0a0!2sGladstone%2C%20Invercargill%209810%2C%20New%20Zealand!5e0!3m2!1sen!2snz!4v1700000000000!5m2!1sen!2snz"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d218857.3820192475!2d76.68831229453124!3d30.7333148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed0be66ec96b%3A0xa5ff67f9527319fe!2sChandigarh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
           width="70%"
           height="70%"
           allowFullScreen
